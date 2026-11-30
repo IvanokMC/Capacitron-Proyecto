@@ -24,8 +24,8 @@
 |---|---|
 | `src/lib/validacionCuenta.ts` | Nuevo: validación del login y del registro, escrita con TDD |
 | `src/pages/Cuenta.tsx` | Modificado: Registro e Ingresar usan el módulo; el login muestra errores por campo |
-| `tests/cap127-tdd-validacion-cuenta.test.ts` | Nuevo: 25 pruebas (ciclo TDD y trabajo extra) |
-| `tests/cap127-login-registro-horarios.test.ts` | Nuevo: 18 pruebas contra la API (login, registro, horarios y trabajo extra) |
+| `tests/cap127-tdd-validacion-cuenta.test.ts` | Nuevo: 23 pruebas (16 del ciclo TDD y 7 del trabajo extra) |
+| `tests/cap127-login-registro-horarios.test.ts` | Nuevo: 20 pruebas contra la API (18 de login, registro y horarios, y 2 del trabajo extra) |
 | `docs/tareas/CAP-127-lab10-pruebas-tdd.md` | Nuevo: esta documentación |
 
 ## Teoría de Diseño de Software aplicada (diapositivas del curso)
@@ -40,7 +40,7 @@
 
 ## Resultado de las pruebas
 
-- Pruebas del Laboratorio 10: **43 aprobadas** (25 + 18).
+- Pruebas del Laboratorio 10: **43 aprobadas** (23 + 20).
 - Suite completa: **41 archivos, 604 aprobadas, 4 pendientes (todo)**. `tsc --noEmit` sin errores.
 - Interpretación de un fallo real: la prueba de la cuenta suspendida falló al principio porque la demo no trae cuentas suspendidas. No era un error del sistema sino de la prueba; ahora la administración suspende la cuenta con `admin_estado_usuario` antes de probar.
 - Prueba manual: en `/ingresar`, pulsar «Ingresar» con los campos vacíos muestra «Escribe tu correo.» y «Escribe tu contraseña.» sin llamar al servidor.
