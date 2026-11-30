@@ -5,7 +5,10 @@ import { useApp, useCarga } from '../lib/app'
 import { ErrorApi } from '../lib/backend'
 import type { Usuario } from '../lib/tipos'
 import { Aviso, Boton, BotonEnlace, Campo, CampoCelular, Casilla, cx, Dialogo, Entrada, Panel, Selector } from '../components/ui'
-import { limpiarCelular, validarCelular } from '../lib/celular'
+import { limpiarCelular } from '../lib/celular'
+// CAP-127 (George, Laboratorio 10): la validación del login y del registro vive en un módulo probado con TDD
+// (SRP, diap. 39–49; refactorizar con pruebas, diap. 140). La pantalla solo muestra los mensajes.
+import { reglasPassword, validarIngreso, validarRegistro } from '../lib/validacionCuenta'
 import { useNotas } from '../components/notificaciones'
 
 function inicioSegunRol(u: Usuario) {
@@ -60,6 +63,7 @@ export function Ingresar() {
   const [enviando, setEnviando] = useState(false)
   const [fallo, setFallo] = useState<{ motivo: string; mensaje: string; correo?: string; intentos_restantes?: number } | null>(null)
   const [reenviado, setReenviado] = useState(false)
+  const [erroresIngreso, setErroresIngreso] = useState<Record<string, string>>({})
   const volver = params.get('volver')
 
   useEffect(() => {
@@ -68,10 +72,14 @@ export function Ingresar() {
 
   async function enviar(ev: FormEvent) {
     ev.preventDefault()
-    setEnviando(true)
     setFallo(null)
+    // CAP-127: si falta un dato o el correo no tiene forma de correo, se avisa sin llamar al servidor.
+    const e = validarIngreso(correo, clave)
+    setErroresIngreso(e)
+    if (Object.keys(e).length) return
+    setEnviando(true)
     try {
-      const r = await api<any>('iniciar_sesion', { correo, password: clave })
+      const r = await api<any>('iniciar_sesion', { correo: correo.trim(), password: clave })
       if (r.ok) ingresar(r.token, r.usuario)
       else setFallo(r)
     } catch (e) {
@@ -85,12 +93,14 @@ export function Ingresar() {
     <div className="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start">
       <Tarjeta titulo="Ingresar" descripcion="Accede a tus inscripciones, certificados y eventos.">
         <form onSubmit={enviar} className="space-y-4" noValidate>
-          <Campo etiqueta="Correo" htmlFor="correo">
-            <Entrada id="correo" type="email" autoComplete="email" value={correo} onChange={(e) => setCorreo(e.target.value)}
-              invalido={fallo?.motivo === 'credenciales'} required />
+          <Campo etiqueta="Correo" htmlFor="correo" error={erroresIngreso.correo}>
+            <Entrada id="correo" type="email" autoComplete="email" value={correo}
+              onChange={(e) => { setCorreo(e.target.value); setErroresIngreso((x) => ({ ...x, correo: '' })) }}
+              invalido={fallo?.motivo === 'credenciales' || !!erroresIngreso.correo} required />
           </Campo>
-          <Campo etiqueta="Contraseña" htmlFor="clave">
-            <CampoClave id="clave" valor={clave} onChange={setClave} autoComplete="current-password" invalido={fallo?.motivo === 'credenciales'} />
+          <Campo etiqueta="Contraseña" htmlFor="clave" error={erroresIngreso.clave}>
+            <CampoClave id="clave" valor={clave} onChange={(v) => { setClave(v); setErroresIngreso((x) => ({ ...x, clave: '' })) }}
+              autoComplete="current-password" invalido={fallo?.motivo === 'credenciales' || !!erroresIngreso.clave} />
           </Campo>
 
           {fallo && (
@@ -176,22 +186,9 @@ export function Registro() {
     setErrores((e) => ({ ...e, [k]: '' }))
   }
 
-  const largo = f.password.length >= 8
-  const letrasNumeros = /[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(f.password) && /\d/.test(f.password)
-
-  function validar() {
-    const e: Record<string, string> = {}
-    if (!f.nombres.trim()) e.nombres = 'Escribe tus nombres.'
-    if (!f.apellidos.trim()) e.apellidos = 'Escribe tus apellidos.'
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.correo.trim())) e.correo = 'Ingresa un correo válido, por ejemplo nombre@universidad.edu.pe.'
-    // CAP-100: HU-18 CA-01, celular obligatorio en las cuentas nuevas, con la misma regla que la API.
-    const errCelular = validarCelular(f.celular, true)
-    if (errCelular) e.celular = errCelular
-    if (!largo || !letrasNumeros) e.password = 'Usa al menos 8 caracteres y combina letras y números.'
-    if (f.rol === 'organizador' && !f.institucion_id) e.institucion_id = 'Elige la institución que organiza tus eventos.'
-    if (!acepta) e.acepta_privacidad = 'Necesitamos tu aceptación para crear la cuenta.'
-    return e
-  }
+  // CAP-127: la lista de comprobación y la validación salen del módulo probado (antes estaban copiadas aquí).
+  const { largo, letrasNumeros } = reglasPassword(f.password)
+  const validar = () => validarRegistro(f, acepta)
 
   async function enviar(ev: FormEvent) {
     ev.preventDefault()
