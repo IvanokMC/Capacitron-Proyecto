@@ -74,12 +74,17 @@ describe('HU-19 CA-01: la organizadora marca la ubicación y se guardan latitud 
 
 describe('HU-19 CA-02: la página muestra el mapa, la dirección y la fecha y hora de inicio', () => {
   it('dado un evento presencial con punto, cuando el visitante abre la página, entonces ve el mapa, la dirección y la hora en Lima', async () => {
-    const e = await guardarDesdeFormulario({ fecha_inicio: '2026-12-05T15:00:00-05:00', fecha_fin: '2026-12-05T18:00:00-05:00' },
+    // CAP-147 (George): la fecha era fija (05/12/2026) y, cuando pasó, ya no se podía publicar el evento.
+    // Ahora el evento es siempre dentro de 30 días, a las 15:00 de Lima, y la fecha esperada se calcula igual.
+    const dia = new Date(Date.now() + 30 * 24 * 3600 * 1000)
+    const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(dia)
+    const textoFecha = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', day: 'numeric', month: 'long', year: 'numeric' }).format(dia)
+    const e = await guardarDesdeFormulario({ fecha_inicio: `${ymd}T15:00:00-05:00`, fecha_fin: `${ymd}T18:00:00-05:00` },
       { lat: -13.521786, lng: -71.958762 }, 'publicar')
     const { html } = await paginaDelVisitante(e.id)
     expect(html).toContain('Cargando mapa…')
     expect(html).toContain('Universidad Nacional de San Antonio Abad del Cusco')
-    expect(html).toContain('5 de diciembre de 2026')
+    expect(html).toContain(textoFecha)
     expect(html).toContain('empieza a las 15:00 h')
   })
 
