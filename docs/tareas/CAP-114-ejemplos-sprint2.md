@@ -1,6 +1,6 @@
 # CAP-114 · Ejemplos del Sprint 2 y despliegue completo en Supabase
 
-**Responsable:** George Iván Muñoz Castillo (Scrum Master · DevOps, integración y calidad de diseño)
+**Responsable:** George Ivanok Muñoz Castillo (Scrum Master · DevOps, integración y calidad de diseño)
 **Historias:** HU-02 y HU-15 a HU-20
 **Fecha:** 18/11/2026
 

@@ -1,6 +1,6 @@
 # CAP-102 · README actualizado al cierre del Sprint 2
 
-**Responsable:** George Iván Muñoz Castillo (Scrum Master · DevOps, integración y calidad de diseño)
+**Responsable:** George Ivanok Muñoz Castillo (Scrum Master · DevOps, integración y calidad de diseño)
 **Historia:** HU-18 (CAP-85) · parte de integración de la tarea CAP-102
 **Fecha:** 18/11/2026
 
