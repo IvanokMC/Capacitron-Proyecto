@@ -1,0 +1,654 @@
+HU-21 · Salida de npx vitest run (suite completa: main + PR #37 + CAP-131 a CAP-134), 18/12/2026
+npx tsc --noEmit: TSC_OK: sin errores de tipos
+
+
+ RUN  v5.0.3 Capacitron-Proyecto
+
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-01 Registro de usuarios > CA-01 crea la cuenta en estado «pendiente de confirmación» y guarda la contraseña cifrada 8673ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-01: buscar por tema > encuentra el tema en el nombre o en la descripción, sin importar mayúsculas 8747ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-01: guardar el punto del lugar > guarda la latitud y la longitud, redondeadas a 6 decimales, y las devuelven el detalle y el catálogo 8770ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > sin celular no se registra y se nombra «celular» junto a los demás campos que faltan 8691ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-03 Inscripción a evento > CA-01 registra la inscripción si hay cupos 9167ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-06 Recordatorios automáticos > CA-01 y CA-02 envía un recordatorio 24 h antes y otro 1 h antes 9583ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 configuración y medios de pago (CA-01 y CA-06) > CA-06: la administración guarda la configuración; cuenta, CCI y WhatsApp quedan normalizados 9645ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-10 Reportes de participación > CA-01 muestra inscritos, asistentes, porcentaje de asistencia e ingreso total 9857ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-01 y CA-02: guardar el flyer y la imagen del lugar > guarda las rutas y las descripciones, y las devuelve el evento 9906ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-01: buscar por tema > también busca en el nombre público del organizador 5062ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «812345678» no es un celular válido: se resalta el campo y no se crea la cuenta 5300ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-01 Registro de usuarios > CA-02 rechaza un correo ya registrado (sin distinguir mayúsculas) y no crea otra cuenta 5524ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-01: guardar el punto del lugar > publicar un evento presencial o mixto sin punto se impide nombrando «ubicacion» 5397ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-01 y CA-02: guardar el flyer y la imagen del lugar > un evento nuevo no tiene imágenes 5211ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-06 Recordatorios automáticos > CA-03 el recordatorio incluye nombre, fecha, hora, modalidad y lugar 5738ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-10 Reportes de participación > CA-02 cada inscripción, pago o asistencia actualiza la señal de tiempo real del evento 6367ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-03 Inscripción a evento > CA-02 si ya está inscrito lo impide y devuelve la inscripción existente 7718ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 configuración y medios de pago (CA-01 y CA-06) > CA-06: nadie más puede configurar los pagos 7070ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-01: guardar el punto del lugar > un borrador se guarda sin punto y la gestión dice que falta para publicar 4757ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-01 Registro de usuarios > CA-03 envía un correo con enlace de confirmación válido por 24 horas 5096ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-01: buscar por tema > un % o _ escrito por la persona se busca como texto y no como comodín 5349ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «98412345» no es un celular válido: se resalta el campo y no se crea la cuenta 5802ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-01 y CA-02: guardar el flyer y la imagen del lugar > cambiar el flyer no toca la imagen del lugar (una clave ausente no se toca) 5630ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-06 Recordatorios automáticos > CA-04 no envía recordatorios a quien los desactivó 5587ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-10 Reportes de participación > CA-04 filtra por fechas, modalidad y evento 4623ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-03 Inscripción a evento > CA-03 envía un correo con los datos del evento 5503ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 configuración y medios de pago (CA-01 y CA-06) > rechaza un CCI, una cuenta o un WhatsApp con otra forma, diciendo cuál 5840ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-01: guardar el punto del lugar > la regla es una sola: lugar y punto se piden juntos y en el orden del formulario 4588ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-02: rango de fechas > solo lista los eventos que inician dentro del rango, con ambos días incluidos 5305ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-01 Registro de usuarios > CA-04 rechaza contraseñas de menos de 8 caracteres o sin letras y números 5548ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-06 Recordatorios automáticos > CA-05 si cambia la fecha, los recordatorios se reprograman con los datos nuevos 5136ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «9841234567» no es un celular válido: se resalta el campo y no se crea la cuenta 6437ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-01 y CA-02: guardar el flyer y la imagen del lugar > quitar una imagen la deja en null y borra su descripción 5520ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-10 Reportes de participación > CA-05 niega el acceso a quien no es organizador y cada organizador ve solo sus eventos 7542ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-03 Inscripción a evento > CA-04 los cupos disponibles disminuyen en uno 6766ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-04: un evento virtual no tiene punto > se publica sin coordenadas y, si las mandan, se descartan 5217ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 configuración y medios de pago (CA-01 y CA-06) > OCP: un medio sin sus datos no se ofrece; una clave ausente no se toca y una vacía se borra 7859ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «98412345a» no es un celular válido: se resalta el campo y no se crea la cuenta 6371ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-02: rango de fechas > un día sin eventos devuelve la lista vacía 8325ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-01 y CA-02: guardar el flyer y la imagen del lugar > cambiar solo la descripción conserva la imagen 6550ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-01 Registro de usuarios > CA-05 el enlace vigente activa la cuenta y permite iniciar sesión; uno vencido no 8726ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-06 Recordatorios automáticos > regla: no se recuerda a inscripciones canceladas ni a la lista de espera 9127ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-06: la página del evento muestra tipo, lugar, organizador y contacto > dado un borrador completo, cuando la organizadora lo publica, entonces el visitante ve los cuatro datos 8131ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-01: subir una foto JPG, PNG o WEBP de hasta 2 MB > dado un image/jpeg, cuando lo subo y guardo, entonces es mi foto en la sesión y se puede mostrar 9321ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-04: un evento virtual no tiene punto > al pasar un evento a virtual, se borra su punto 10437ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-10 Reportes de participación > CA-03 exportar exige un plan que lo incluya 11081ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-01 y CA-02: guardar el flyer y la imagen del lugar > una descripción sin imagen no se guarda suelta 6684ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 configuración y medios de pago (CA-01 y CA-06) > los medios de pago se pueden ver sin sesión (los necesita quien va a pagar) 9767ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-01: el flyer se guarda y se ve en el catálogo y en la página del evento > dado que la organizadora sube un flyer PNG con descripción, cuando guarda, entonces se ve en la fila del catálogo y en la página 10608ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-07 Registro de asistencia con QR > CA-01 la inscripción confirmada muestra un QR único que no contiene datos personales 5437ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-03 Inscripción a evento > CA-05 en un evento con costo queda «pendiente de pago» 11545ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «+1 984123456» no es un celular válido: se resalta el campo y no se crea la cuenta 11040ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-02: rango de fechas > una fecha final anterior a la inicial se rechaza nombrando «hasta» 11327ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-01 Registro de usuarios > regla: exige aceptar la política de privacidad 11154ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-06: la página del evento muestra tipo, lugar, organizador y contacto > dado un evento «Virtual», cuando se publica sin lugar, entonces la página dice «Virtual» y no inventa un lugar 9302ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: datos públicos del evento (CA-06) > el catálogo muestra el tipo y el nombre del organizador 13605ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-01: 9 dígitos que empiezan con 9, o no se guarda > dado «812345678», cuando me registro, entonces la pantalla y la API lo rechazan con el mismo motivo y no se crea la cuenta 13133ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-01: subir una foto JPG, PNG o WEBP de hasta 2 MB > dado un image/png, cuando lo subo y guardo, entonces es mi foto en la sesión y se puede mostrar 10073ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-01: al reservar veo el QR de Yape, los datos de la cuenta y el botón de WhatsApp > dado un evento con costo, cuando abro la pantalla de pago, entonces veo las tres opciones y el QR de Yape 14359ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-05: coordenadas fuera de rango o mal escritas se rechazan > {"latitud":91,"longitud":-71.9} se rechaza nombrando ["latitud"] y no se guarda nada 11280ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-01 y CA-02: guardar el flyer y la imagen del lugar > guardar las imágenes no obliga a reenviar los demás datos del evento (SRP) 11190ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-07 Registro de asistencia con QR > CA-02 un QR válido registra la asistencia con fecha, hora y nombre 10229ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-11 Gestión de ponentes y programa > CA-01 y CA-02 el ponente aparece en la página y el cronograma se ordena por hora 11676ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-03 Inscripción a evento > regla: se puede cancelar hasta 24 horas antes y el cupo se libera 13240ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-01: el flyer se guarda y se ve en el catálogo y en la página del evento > dado un flyer image/jpeg de exactamente 3 MB, entonces se acepta 13095ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 registrar el pago (CA-02) > CA-02: con número de operación y captura queda «por verificar» y el cupo sigue reservado 13893ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «984 123 456» se guarda como 984123456 (espacios, guiones y +51 se quitan) 10684ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-01 Registro de usuarios > regla: tras 5 intentos fallidos la cuenta se bloquea 15 minutos 9666ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-06: la página del evento muestra tipo, lugar, organizador y contacto > dado un teléfono con consentimiento, cuando se publica, entonces la página ofrece llamar 9803ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-02: rango de fechas > una fecha mal escrita se rechaza nombrando el campo 10582ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: datos públicos del evento (CA-06) > la página del evento muestra tipo, lugar y organizador 11578ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-05: coordenadas fuera de rango o mal escritas se rechazan > {"latitud":-90.0001,"longitud":-71.9} se rechaza nombrando ["latitud"] y no se guarda nada 7398ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-01: 9 dígitos que empiezan con 9, o no se guarda > dado «98411122», cuando me registro, entonces la pantalla y la API lo rechazan con el mismo motivo y no se crea la cuenta 10101ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-11 Gestión de ponentes y programa > CA-03 advierte si dos sesiones del mismo ponente se cruzan 8515ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-01: subir una foto JPG, PNG o WEBP de hasta 2 MB > dado un image/webp, cuando lo subo y guardo, entonces es mi foto en la sesión y se puede mostrar 10764ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-03: las imágenes se ven sin iniciar sesión > el catálogo y la página del evento las devuelven a un visitante 9267ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-01: al reservar veo el QR de Yape, los datos de la cuenta y el botón de WhatsApp > dado que elijo transferencia, entonces veo el banco, la cuenta, el CCI y el titular 10326ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-07 Registro de asistencia con QR > CA-03 un QR ya registrado avisa y no duplica 9988ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «984-123-456» se guarda como 984123456 (espacios, guiones y +51 se quitan) 10453ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-04 Pago en línea > CA-01 y CA-02 un pago aprobado confirma la inscripción y genera un comprobante enviado por correo 11896ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-06: la página del evento muestra tipo, lugar, organizador y contacto > dado un evento publicado sin inscritos, cuando la organizadora cambia tipo y organizador, entonces la página y el catálogo lo reflejan 11569ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-01: el flyer se guarda y se ve en el catálogo y en la página del evento > dado un flyer image/png de exactamente 3 MB, entonces se acepta 13126ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: datos públicos del evento (CA-06) > CA-06: con consentimiento, el contacto se publica 10698ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-05: coordenadas fuera de rango o mal escritas se rechazan > {"latitud":-13.5,"longitud":180.5} se rechaza nombrando ["longitud"] y no se guarda nada 9047ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-03: tipo, ubicación y «Virtual», combinados > filtra por tipo 13895ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 registrar el pago (CA-02) > CA-02 y CA-05: mientras se verifica, el vencimiento automático no libera el cupo 14584ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-01 Registro de usuarios > un organizador debe elegir una institución activa 15770ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-01: 9 dígitos que empiezan con 9, o no se guarda > dado «9841112223», cuando me registro, entonces la pantalla y la API lo rechazan con el mismo motivo y no se crea la cuenta 13252ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-05: solo el organizador del evento cambia sus imágenes > otro organizador no puede 11838ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-01: subir una foto JPG, PNG o WEBP de hasta 2 MB > dado un archivo de exactamente 2 MB, cuando lo elijo, entonces se acepta (el límite incluye los 2 MB) 12339ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-07 Registro de asistencia con QR > CA-04 rechaza un QR de otro evento o de una inscripción no confirmada 12169ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-11 Gestión de ponentes y programa > CA-04 al modificar el programa se notifica a los inscritos 13496ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-01: al reservar veo el QR de Yape, los datos de la cuenta y el botón de WhatsApp > dado que elijo WhatsApp, entonces el botón abre wa.me con el evento, mi nombre y el monto 13891ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «+51 984 123 456» se guarda como 984123456 (espacios, guiones y +51 se quitan) 12362ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-07: sin tipo, lugar, organizador o contacto no se publica > dado que falta «tipo», cuando intenta publicar, entonces se impide, se nombra ese campo y el formulario resalta el mismo 11347ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: datos públicos del evento (CA-06) > CA-08: sin consentimiento, el contacto no viaja ni en el detalle ni en el catálogo 10294ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-01: el flyer se guarda y se ve en el catálogo y en la página del evento > dado un flyer image/webp de exactamente 3 MB, entonces se acepta 11051ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-05: coordenadas fuera de rango o mal escritas se rechazan > {"latitud":"norte","longitud":-71.9} se rechaza nombrando ["latitud"] y no se guarda nada 10788ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-02 Crear evento > CA-01 si faltan campos obligatorios indica cuáles y no guarda 8348ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-04 Pago en línea > CA-03 si la plataforma rechaza o no responde, la inscripción sigue pendiente y se puede reintentar 13350ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 registrar el pago (CA-02) > pide los tres datos y dice cuáles faltan 11099ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-03: tipo, ubicación y «Virtual», combinados > filtra por ubicación (parte del lugar) 11522ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-01: subir una foto JPG, PNG o WEBP de hasta 2 MB > dada una foto nueva, cuando la cambio por otra, entonces queda la nueva y la anterior no se pisa 8084ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-01: 9 dígitos que empiezan con 9, o no se guarda > dado «98411122a», cuando me registro, entonces la pantalla y la API lo rechazan con el mismo motivo y no se crea la cuenta 9958ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-07 Registro de asistencia con QR > CA-05 la lista muestra quién ingresó y a qué hora 10655ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-11 Gestión de ponentes y programa > CA-05 rechaza fotos que no son imagen o que superan 1 MB 10641ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-05: solo el organizador del evento cambia sus imágenes > un asistente no puede 12304ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-01: al reservar veo el QR de Yape, los datos de la cuenta y el botón de WhatsApp > dado un medio sin configurar, entonces no se ofrece como disponible 10516ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-04 Pago en línea > CA-04 sin pago confirmado en 30 minutos se libera el cupo reservado 9335ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-05: coordenadas fuera de rango o mal escritas se rechazan > {"latitud":-13.5,"longitud":null} se rechaza nombrando ["longitud"] y no se guarda nada 11067ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-02 Crear evento > CA-02 un borrador se guarda pero no aparece en el catálogo 10437ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > «51984123456» se guarda como 984123456 (espacios, guiones y +51 se quitan) 12072ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-01: el flyer se guarda y se ve en el catálogo y en la página del evento > dado que cambia el flyer, entonces se ve el nuevo y el anterior no se reemplaza en el almacenamiento 11834ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-07: sin tipo, lugar, organizador o contacto no se publica > dado que falta «organizador_nombre», cuando intenta publicar, entonces se impide, se nombra ese campo y el formulario resalta el mismo 12086ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado un archivo image/gif (GIF), cuando lo elijo, entonces se rechaza nombrando los formatos válidos y no se sube nada 9857ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: formulario «Escribir al organizador» (CA-08) > el mensaje le llega por correo al organizador, con el correo para responder 13000ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 registrar el pago (CA-02) > la captura debe estar en la carpeta de ESA inscripción 11550ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-01: 9 dígitos que empiezan con 9, o no se guarda > dado «1 984 111 222», cuando me registro, entonces la pantalla y la API lo rechazan con el mismo motivo y no se crea la cuenta 10454ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-11 Gestión de ponentes y programa > regla: los datos del ponente se publican solo con su consentimiento 10312ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-05: solo el organizador del evento cambia sus imágenes > sin sesión no se puede 9986ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-07 Registro de asistencia con QR > regla: solo los organizadores del evento registran asistencia 10879ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-02: con número de operación y captura, el pago queda «Por verificar» y el cupo sigue reservado > dado que ya pagué, cuando envío el comprobante, entonces queda por verificar y mi cupo no se libera aunque pasen horas 10534ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-05: coordenadas fuera de rango o mal escritas se rechazan > {"latitud":null,"longitud":-71.9} se rechaza nombrando ["latitud"] y no se guarda nada 7865ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-03: tipo, ubicación y «Virtual», combinados > «Virtual» es la modalidad virtual 17421ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-01: celular obligatorio y con formato al registrarse > la base de datos también lo impide si alguien escribe directo en la tabla 8632ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-04 Pago en línea > CA-05 el monto aparece en los reportes del organizador asociado al evento 9626ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-02: la imagen del lugar se ve junto al mapa, si existe > dado un evento con punto e imagen del lugar, cuando el visitante abre la página, entonces ve el mapa y la imagen en el bloque de ubicación 9865ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: formulario «Escribir al organizador» (CA-08) > el visitante no recibe el contacto privado en la respuesta 9171ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-02 Crear evento > CA-03 al publicarlo aparece en el catálogo con fecha, modalidad, cupos y costo 10902ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-07: sin tipo, lugar, organizador o contacto no se publica > dado que falta «contacto», cuando intenta publicar, entonces se impide, se nombra ese campo y el formulario resalta el mismo 10524ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado un archivo image/svg+xml (SVG (puede llevar código)), cuando lo elijo, entonces se rechaza nombrando los formatos válidos y no se sube nada 10645ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-01: 9 dígitos que empiezan con 9, o no se guarda > dado un celular escrito con espacios, guiones o +51, cuando me registro, entonces se guarda limpio 9851ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-05: solo el organizador del evento cambia sus imágenes > no se puede usar un archivo de la carpeta de otro evento, aunque sea suyo 9089ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 registrar el pago (CA-02) > no se puede enviar otro comprobante mientras uno espera, ni repetir un número de operación 12075ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-12 Eventos virtuales > CA-01 el ponente o el organizador asocian un enlace válido de Zoom, Meet o Teams 10088ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-05: coordenadas fuera de rango o mal escritas se rechazan > los extremos válidos se aceptan 8324ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-02: con número de operación y captura, el pago queda «Por verificar» y el cupo sigue reservado > dado un pago por verificar, cuando vuelvo a la pantalla, entonces veo el estado y no el formulario 10363ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-08 Certificados digitales y HU-09 verificación > HU-08 CA-01 a CA-04 emite el certificado al finalizar a quien cumplió el porcentaje, con sus datos y código único 10859ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-04 Pago en línea > regla: no se guardan datos de tarjeta, solo una referencia de la plataforma 8245ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-02: consentimiento explícito al registrarse > si no marca la casilla, queda sin consentimiento (privado por defecto) 9470ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-02 Crear evento > CA-04 impide publicar si la fecha de inicio ya pasó 8160ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-02: la imagen del lugar se ve junto al mapa, si existe > dado un evento sin punto en el mapa, entonces la imagen del lugar se ve sola, con la dirección 8657ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado un archivo application/pdf (PDF), cuando lo elijo, entonces se rechaza nombrando los formatos válidos y no se sube nada 7497ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: formulario «Escribir al organizador» (CA-08) > nombre vacío, correo inválido y mensaje corto se rechazan nombrando cada campo 9876ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-03: tipo, ubicación y «Virtual», combinados > los filtros se combinan 12575ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-01: 9 dígitos que empiezan con 9, o no se guarda > dado que intento cambiarlo en mi perfil por uno inválido, entonces se rechaza y queda el anterior 9747ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-07: sin tipo, lugar, organizador o contacto no se publica > dado un evento presencial sin lugar, cuando intenta guardarlo o publicarlo, entonces se impide desde el borrador y el formulario resalta el lugar 11213ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 CA-05: solo el organizador del evento cambia sus imágenes > un evento cancelado ya no se edita 8314ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 CA-05: coordenadas fuera de rango o mal escritas se rechazan > la tabla también lo impide si alguien escribe directo 7401ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-08 Certificados digitales y HU-09 verificación > HU-08 CA-02 quien no cumplió el porcentaje recibe el motivo 9035ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 registrar el pago (CA-02) > no sirve para la inscripción de otra persona ni para una reserva vencida 11215ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-12 Eventos virtuales > CA-02 rechaza enlaces de plataformas no admitidas 10671ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-02 Crear evento > CA-05 sin inscritos, la edición se guarda y se refleja en el catálogo 8432ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-03: al aprobar, la inscripción se confirma, se genera el comprobante y recibo un correo > dado un pago por verificar, cuando la administración lo aprueba desde la bandeja, entonces todo eso ocurre 11287ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado un archivo image/heic (HEIC del celular), cuando lo elijo, entonces se rechaza nombrando los formatos válidos y no se sube nada 8741ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-05 Control de cupos > CA-01 con los cupos agotados bloquea la inscripción y ofrece la lista de espera 10895ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-03: un visitante sin sesión ve el flyer y la imagen antes del botón de inscripción > dado un visitante sin sesión, cuando abre la página, entonces el flyer está antes de «Ingresa para inscribirte» 9225ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-02: consentimiento explícito al registrarse > si acepta, se guarda el consentimiento con su fecha 10904ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: formulario «Escribir al organizador» (CA-08) > un mensaje de más de 1000 caracteres se rechaza 9598ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 CA-03: tipo, ubicación y «Virtual», combinados > un tipo que no existe se rechaza 10108ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-02: con consentimiento el organizador lo ve; sin consentimiento, no > dado que Rosa aceptó y Luis no, cuando Carmen abre sus inscritos, entonces ve el celular de Rosa y no el de Luis 10129ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 editar un evento publicado > si la llamada no trae coordenadas, se conservan 9112ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-07: sin tipo, lugar, organizador o contacto no se publica > dado un campo con solo espacios, cuando intenta publicar, entonces cuenta como vacío 10076ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 formato de la ruta y de la descripción > «flyer.gif» no es una ruta válida 10736ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 verificar el pago (CA-03, CA-04 y CA-06) > CA-06: la bandeja muestra los pagos por verificar solo a la administración, con la captura 9775ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado un archivo  (sin tipo), cuando lo elijo, entonces se rechaza nombrando los formatos válidos y no se sube nada 8342ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-08 Certificados digitales y HU-09 verificación > HU-08 CA-05 y HU-09 CA-03 el organizador revoca con motivo y la verificación lo muestra inválido con fecha 11350ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-03: un visitante sin sesión ve el flyer y la imagen antes del botón de inscripción > el bucket «eventos» es de lectura pública en Supabase (CAP-112) 8417ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-12 Eventos virtuales > CA-03 y CA-04 solo lo ve quien tiene la inscripción confirmada 11056ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-02 Crear evento > regla: con inscritos no se cambia el costo y el evento no se elimina, solo se cancela 9795ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-04: al rechazar con un motivo, lo veo, recibo un correo y puedo volver a enviar > dado un pago por verificar, cuando se rechaza, entonces veo el motivo en la pantalla y en el correo, y puedo reenviar 9871ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-05 Control de cupos > CA-02 al liberarse un cupo se notifica por correo al primero de la lista 9347ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-02: consentimiento explícito al registrarse > el organizador ve el celular de quien lo comparte y null de quien no 10162ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: formulario «Escribir al organizador» (CA-08) > no se puede escribir sobre un borrador 9468ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 editar un evento publicado > mover el punto se guarda 8059ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-02: con consentimiento el organizador lo ve; sin consentimiento, no > dada la lista en pantalla, entonces Rosa tiene número y WhatsApp, y Luis «No compartido» 9039ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 formato de la ruta y de la descripción > «flyer.pdf» no es una ruta válida 8415ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-07: sin tipo, lugar, organizador o contacto no se publica > dado que faltan datos, cuando completa lo resaltado y vuelve a publicar, entonces se publica 9702ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 reglas de la HU-15 > solo busca eventos publicados 11136ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado un archivo de 3,1 MB, cuando lo elijo, entonces dice cuánto pesa y cuál es el límite 7382ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-04: los archivos de otro tipo o más pesados se rechazan indicando el motivo > dado un GIF o un PDF, cuando lo elige, entonces ve «El flyer debe ser una imagen JPG, PNG o WEBP.» 7400ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 verificar el pago (CA-03, CA-04 y CA-06) > CA-03: aprobar confirma la inscripción, genera el comprobante y envía el correo 9456ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-02 Crear evento > regla: el costo puede ser cero (evento gratuito) 7808ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-05 Control de cupos > CA-03 si no confirma en 24 horas el cupo pasa al siguiente de la lista 7822ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-12 Eventos virtuales > CA-05 los recordatorios incluyen el enlace y un reemplazo se envía por correo 8669ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-08 Certificados digitales y HU-09 verificación > HU-09 CA-01 y CA-04 cualquiera, sin sesión, verifica un certificado válido y ve solo datos mínimos 9545ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-04: al rechazar con un motivo, lo veo, recibo un correo y puedo volver a enviar > dado un rechazo, la administración debe escribir un motivo 9328ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 API: formulario «Escribir al organizador» (CA-08) > después de 10 mensajes en una hora, el siguiente espera 7472ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > cambia el celular y lo devuelve en la propia sesión 8075ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 editar un evento publicado > borrar el punto de un evento publicado se impide y el punto queda 7917ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 formato de la ruta y de la descripción > «carpeta/otra/flyer.png» no es una ruta válida 7478ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 reglas de la HU-15 > CA-05: funciona sin sesión y no guarda nada del visitante 7872ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > dado que Rosa retira el consentimiento, entonces deja de verse de inmediato en los dos eventos donde está inscrita 8811ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-07: sin tipo, lugar, organizador o contacto no se publica > dado un evento publicado, cuando la organizadora borra el tipo, el organizador o el contacto al editar, entonces se impide y sigue con sus datos 8442ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado un archivo apenas mayor a 2 MB, cuando lo elijo, entonces el peso que muestra es mayor que el límite (H-01) 6915ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-04: los archivos de otro tipo o más pesados se rechazan indicando el motivo > dado un archivo de 3 MB y 1 byte, entonces ve cuánto pesa y el límite, y no se pierde lo que ya había elegido 7336ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-05 Control de cupos > CA-04 si dos personas piden el último cupo, solo una lo obtiene y la otra pasa a la lista de espera 7417ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 verificar el pago (CA-03, CA-04 y CA-06) > CA-04: rechazar guarda el motivo, envía el correo y da 30 minutos para volver a enviar 8101ms
+ ✓ tests/hu01-02-cuentas-eventos.test.ts > HU-02 Crear evento > un organizador no edita eventos de otro 8013ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-08 Certificados digitales y HU-09 verificación > HU-09 CA-02 un código inexistente devuelve «no encontrado» sin datos de otros certificados 7795ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-13 Panel de administración > CA-01 y CA-02 suspender aplica de inmediato y el usuario ve el motivo al ingresar 8711ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > un celular inválido en el perfil se rechaza y no cambia el guardado 7038ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 editar un evento publicado > un evento publicado antes de la HU-19 (sin punto) se puede seguir editando sin marcarlo 7661ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 pantalla > etiquetaTipo usa las mismas etiquetas que el formulario 9673ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-05: si vence la reserva sin un pago aprobado, el cupo se libera > dado que no envío el comprobante, cuando pasan 30 minutos, entonces el cupo se libera 9743ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 formato de la ruta y de la descripción > «FLYER CON ESPACIOS.png» no es una ruta válida 8049ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado que alguien salta la pantalla, cuando guarda una ruta que no es JPG, PNG o WEBP, entonces la API también la rechaza 7551ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 reglas de la HU-15 > sin filtros nuevos, el catálogo devuelve lo mismo que antes 8179ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-08: sin consentimiento, el contacto no se muestra y hay un formulario (Ley N.° 29733) > dado que no marca el consentimiento, cuando se publica, entonces ni la página ni el catálogo traen su correo y se ofrece el formulario 8137ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-04: los archivos de otro tipo o más pesados se rechazan indicando el motivo > aunque alguien saltara la pantalla, el módulo de almacenamiento y la base de datos también lo rechazan 8280ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > dado que Luis da el consentimiento después, entonces Carmen ya lo ve 9870ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-05 Control de cupos > CA-05 el organizador ve cupos totales, ocupados, disponibles y personas en espera 8805ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 verificar el pago (CA-03, CA-04 y CA-06) > CA-04 y CA-05: si después del rechazo no reenvía en 30 minutos, el cupo se libera 9992ms
+ ✓ tests/hu06-09-recordatorios-qr-certificados.test.ts > HU-08 Certificados digitales y HU-09 verificación > HU-09 CA-05 bloquea temporalmente a quien prueba códigos inventados 8986ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > al retirar el consentimiento el organizador deja de verlo, y al darlo otra vez vuelve a verlo 9077ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-13 Panel de administración > CA-03 una institución no usa funciones fuera de su plan y se le sugiere mejorarlo 9531ms
+ ✓ tests/cap104-coordenadas-evento.test.ts > CAP-104 editar un evento publicado > pero si a ese evento antiguo le borran el contacto, se sigue impidiendo (D-01) 8015ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-05: si vence la reserva sin un pago aprobado, el cupo se libera > dado un rechazo, cuando no vuelvo a enviar en 30 minutos, entonces el cupo se libera 8561ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 formato de la ruta y de la descripción > una URL completa no se acepta: se guarda la ruta, no la dirección del proveedor 8122ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 pantalla > textoOrganiza junta el nombre público con la institución sin repetirla 8612ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-02: otro tipo o más de 2 MB se rechaza con el motivo > dado un archivo rechazado, cuando ya tenía otra elegida, entonces conserva la vista previa anterior y muestra el motivo 7344ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > CA-07: publicar sin los campos nuevos se rechaza y nombra cada campo faltante 9765ms
+ ✓ tests/cap80-busqueda-catalogo.test.ts > CAP-80 reglas de la HU-15 > usa el índice nuevo por tipo y fecha 8146ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-05: solo el organizador del evento sube, cambia o quita sus imágenes > dado otro organizador, cuando intenta poner un flyer en este evento, entonces se rechaza y no cambia nada 7669ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-08: sin consentimiento, el contacto no se muestra y hay un formulario (Ley N.° 29733) > dado que no dice nada sobre el consentimiento, cuando se publica, entonces se trata como «no» (privado por defecto) 9765ms
+ ✓ tests/hu03-05-inscripcion-pagos-cupos.test.ts > HU-05 Control de cupos > regla: si el organizador amplía el cupo se notifica a quienes esperan 7837ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > dado que Rosa cambia su número, entonces el organizador ve el nuevo 9362ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > volver a guardar el perfil sin tocar el consentimiento no cambia su fecha 7724ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 verificar el pago (CA-03, CA-04 y CA-06) > rechazar exige un motivo; un pago ya revisado no se vuelve a revisar 8706ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 formato de la ruta y de la descripción > una descripción de más de 200 caracteres se rechaza 6970ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-13 Panel de administración > CA-04 los nuevos límites de un plan rigen desde que se guardan 9081ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-06: solo la administración aprueba, rechaza y configura > dado el organizador del evento o la asistente, cuando intentan aprobar, rechazar o configurar, entonces se rechaza 7860ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > CA-07: falta solo el contacto, se resalta solo el contacto 7356ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-03: quitar la foto vuelve a mostrar las iniciales > dado que tengo foto, cuando la quito y guardo, entonces la sesión queda sin foto y el avatar muestra mis iniciales 7953ms
+ ✓ tests/cap78-campos-publicos.test.ts > CAP-78 pantalla > con consentimiento, el contacto se muestra como enlace de correo o de teléfono 8536ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-05: solo el organizador del evento sube, cambia o quita sus imágenes > dado un asistente o un visitante sin sesión, entonces tampoco puede 8220ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-08: sin consentimiento, el contacto no se muestra y hay un formulario (Ley N.° 29733) > dado un contacto público, cuando la organizadora retira el consentimiento, entonces deja de mostrarse 7397ms
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 guardar_evaluacion (CA-01) > el organizador la guarda como borrador y luego la publica 11254ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > dado que Rosa quiere borrar su número, entonces la pantalla y la API se lo impiden y le dicen cómo ocultarlo 9003ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > una cuenta nueva no tiene foto (se muestran las iniciales) 9664ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > si la llamada no trae celular ni consentimiento, no se tocan 7851ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > CA-02 se mantiene: el borrador se guarda sin los campos nuevos 7077ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 verificar el pago (CA-03, CA-04 y CA-06) > D-02: si el asistente canceló, el pago sigue en la bandeja marcado; no se aprueba y al revisarlo sale 9165ms
+ ✓ tests/cap109-imagenes-evento.test.ts > CAP-109 formato de la ruta y de la descripción > la tabla también lo impide si alguien escribe directo 8765ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-13 Panel de administración > CA-05 cada acción queda en un historial con autor, fecha y detalle que no se puede borrar 8348ms
+ ✓ tests/endurecimiento.test.ts > Pasarela simulada y modo demostración > fuera del modo demostración la pasarela simulada no confirma pagos 10585ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16 CA-06: solo la administración aprueba, rechaza y configura > dado la administración, la bandeja muestra el pago con aprobar y rechazar 9871ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-03: quitar la foto vuelve a mostrar las iniciales > dado que quito la foto, cuando el organizador abre la lista de inscritos, entonces ya no la ve 10431ms
+ ✓ tests/cap79-aceptacion-hu02.test.ts > HU-02 CA-08: sin consentimiento, el contacto no se muestra y hay un formulario (Ley N.° 29733) > dado el formulario, cuando un visitante escribe, entonces el mensaje le llega a la organizadora y el visitante no recibe su contacto 8155ms
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 guardar_evaluacion (CA-01) > valida título, nota mínima, fecha, opciones y la respuesta correcta 9320ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-05: solo el organizador del evento sube, cambia o quita sus imágenes > dado que el organizador quita el flyer, entonces desaparece con su descripción y la fila vuelve al bloque de fecha 10538ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > CA-01: guarda una foto JPG, PNG o WEBP de su propia carpeta y la devuelve en la sesión 8988ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > dada una cuenta antigua sin celular, cuando entra a su perfil, entonces puede seguir sin él y completarlo cuando quiera 9453ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > quien ya tiene celular no lo puede borrar: para ocultarlo retira el consentimiento 10362ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > publicar_evento (desde la gestión) también exige los campos 9739ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-13 Panel de administración > regla: solo el administrador cambia roles 8914ms
+ ✓ tests/endurecimiento.test.ts > Pasarela simulada y modo demostración > la implementación de la pasarela ya no es parte de la API pública 9154ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 verificar el pago (CA-03, CA-04 y CA-06) > D-02: si el organizador cancela el evento, el pago por verificar también aparece para coordinar la devolución 11190ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16: otro usuario no puede ver el comprobante ajeno (Ley N.° 29733) > dado otra asistente, entonces no recibe mi pago ni puede pedir mi comprobante 9664ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-04: Mi perfil muestra los datos y deja editar solo los que no son de solo lectura > dado que abro Mi perfil, entonces veo nombres y apellidos editables y correo, rol e institución de solo lectura 8559ms
+ □ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-04: Mi perfil muestra los datos y deja editar solo los que no son de solo lectura > dado que abro Mi perfil, entonces también veo mi celular y si lo comparto (CAP-100)
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20 CA-05: solo el organizador del evento sube, cambia o quita sus imágenes > dado un evento cancelado, entonces ya no se pueden cambiar sus imágenes 7702ms
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 guardar_evaluacion (CA-01) > otro organizador o un participante no pueden crearla en un evento ajeno 9159ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > CA-02: rechaza archivos que no son JPG, PNG o WEBP 8078ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > una cuenta antigua sin celular sigue funcionando, no puede compartir sin escribirlo y lo completa en el perfil 7528ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-04: un organizador solo ve el celular de los inscritos de sus propios eventos > dado que Rosa está en los dos eventos, cuando Jorge abre el suyo, entonces ve a Rosa pero no a Luis, que no está inscrito 9168ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > un evento virtual no necesita lugar para publicarse 7068ms
+ ✓ tests/cap76-campos-evento.test.ts > CAP-76 Campos tipo, organizador, contacto y consentimiento > un evento sin los campos nuevos se sigue guardando y no tiene consentimiento 10843ms
+ ✓ tests/endurecimiento.test.ts > Pasarela simulada y modo demostración > apagar el modo demostración cierra el buzón público, vuelve el reloj a la hora real y queda en el historial 6851ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-13 Panel de administración > una institución suspendida no puede ingresar 9148ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-04: Mi perfil muestra los datos y deja editar solo los que no son de solo lectura > dado que alguien manda rol, correo o institución al guardar el perfil, cuando se guarda, entonces no cambian 7372ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 verificar el pago (CA-03, CA-04 y CA-06) > D-02: si cancela y se vuelve a inscribir, puede reenviar el mismo pago; el anterior queda rechazado 8441ms
+ ✓ tests/cap111-aceptacion-hu20.test.ts > HU-20: un evento sin imágenes se ve bien > dado un evento sin flyer ni imagen del lugar, entonces el catálogo muestra el bloque de fecha y la página no tiene huecos 7652ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16: otro usuario no puede ver el comprobante ajeno (Ley N.° 29733) > dado el organizador del evento, el comprobante que ve no trae la ruta de mi captura 8952ms
+ □ tests/cap91-aceptacion-hu16.test.ts > HU-16: otro usuario no puede ver el comprobante ajeno (Ley N.° 29733) > en Supabase, la captura solo se lee con un enlace firmado que pide la administración o su dueña (CAP-92)
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 guardar_evaluacion (CA-01) > cuando alguien ya la rindió, no se puede modificar 8128ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > CA-03: quitar la foto (valor vacío) deja el perfil sin foto 7696ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > un tipo distinto de seminario, congreso, taller o curso se rechaza 7251ms
+ ✓ tests/cap76-campos-evento.test.ts > CAP-76 Campos tipo, organizador, contacto y consentimiento > tipo acepta seminario, congreso, taller y curso, y rechaza otros valores 7127ms
+ ✓ tests/endurecimiento.test.ts > Pasarela simulada y modo demostración > solo la administración cambia el modo y consulta el diagnóstico 7236ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-04: un organizador solo ve el celular de los inscritos de sus propios eventos > dado el evento de Carmen, cuando Jorge intenta abrir su lista, entonces se le niega 8425ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-05: solo yo puedo cambiar o quitar mi foto > dada la foto de Ana, cuando Beto intenta usarla como suya, entonces se rechaza y la foto de Ana sigue igual 7421ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-14 Encuesta de satisfacción > CA-01 al cerrar el evento se envía la encuesta solo a los asistentes registrados 8031ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 la captura es privada y la pasarela simulada solo existe en la demostración > Ley N.° 29733: el organizador no recibe la ruta de la captura en el comprobante 7424ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16: casos que encontró esta tarea y la pasarela de la demostración > D-02: si cancelo con un pago por verificar, la administración lo ve marcado para coordinar la devolución 7526ms
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 evaluacion_para_rendir y rendir_evaluacion (CA-02, CA-03 y CA-05) > CA-05: las preguntas llegan sin la respuesta correcta 7327ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > si no se envía la foto, editar nombres no la borra 6998ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-03: cambiar el celular y dar o retirar el consentimiento desde el perfil > las cuentas de la demostración quedan sin celular, salvo las 5 de ejemplo de CAP-102 13972ms
+ ✓ tests/cap76-campos-evento.test.ts > CAP-76 Campos tipo, organizador, contacto y consentimiento > organizador y contacto no aceptan texto vacío 6475ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > con todos los campos se publica y se guardan tal cual 6887ms
+ ✓ tests/endurecimiento.test.ts > Pasarela simulada y modo demostración > el diagnóstico informa cron, tiempo real y la última ejecución programada 6739ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-04: un organizador solo ve el celular de los inscritos de sus propios eventos > dado que Rosa cancela su inscripción, entonces Carmen deja de ver su celular aunque haya consentimiento 8794ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-05: solo yo puedo cambiar o quitar mi foto > dado que Beto cambia o quita su propia foto, entonces la de Ana no cambia 7648ms
+ ✓ tests/cap89-pagos-manuales.test.ts > CAP-89 la captura es privada y la pasarela simulada solo existe en la demostración > con el modo demostración apagado, respuesta_pasarela no confirma pagos 7760ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-14 Encuesta de satisfacción > CA-02 la respuesta se guarda una sola vez 8341ms
+ ✓ tests/cap91-aceptacion-hu16.test.ts > HU-16: casos que encontró esta tarea y la pasarela de la demostración > con el modo demostración apagado, la pasarela simulada no confirma pagos ni se ofrece en la pantalla 7590ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > CA-05: no se puede usar una foto de la carpeta de otro usuario 6826ms
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 evaluacion_para_rendir y rendir_evaluacion (CA-02, CA-03 y CA-05) > CA-03: 2 de 3 aciertos da 13,33 y aprueba con nota mínima 11 7135ms
+ ✓ tests/cap76-campos-evento.test.ts > CAP-76 Campos tipo, organizador, contacto y consentimiento > el contacto no aparece en el catálogo ni en el detalle público 6904ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > el organizador ve sus campos en evento_gestion y el público no ve el contacto 6598ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-04: solo el organizador del evento y solo de sus inscritos activos > otro organizador no puede abrir la lista de inscritos del evento 6966ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 estados de la foto en Mi perfil > CA-01: elegir una imagen válida muestra la vista previa 25ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 estados de la foto en Mi perfil > CA-02: un archivo de otro tipo se rechaza con el motivo y no cambia la foto 4ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 estados de la foto en Mi perfil > CA-02: más de 2 MB se rechaza diciendo cuánto pesa 14ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 estados de la foto en Mi perfil > un rechazo no borra la vista previa que ya estaba elegida 2ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 estados de la foto en Mi perfil > «Quitar» con vista previa la descarta y vuelve a la foto guardada 4ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 estados de la foto en Mi perfil > CA-03: «Quitar» sin vista previa marca la foto guardada para quitarla y se ven las iniciales 2ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-05: solo yo puedo cambiar o quitar mi foto > dado un archivo ya subido, cuando alguien intenta subir otro en la misma ruta, entonces el almacenamiento no lo reemplaza 6035ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 CA-05: WhatsApp con un clic cuando hay consentimiento > el enlace lleva el +51 y un saludo con el nombre de la persona y del evento 7184ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 parámetros que se mandan a la búsqueda > sin filtros solo manda incluir_pasados 140ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 parámetros que se mandan a la búsqueda > CA-03: combina tipo, modalidad, precio, ubicación y fechas, y recorta espacios 1ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 parámetros que se mandan a la búsqueda > un texto de solo espacios no cuenta como filtro 0ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 parámetros que se mandan a la búsqueda > con la fecha final antes de la inicial avisa y no manda las fechas 17ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 fichas de los filtros activos > una ficha por filtro, con texto legible 25ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 fichas de los filtros activos > una sola fecha se lee como «desde» o «hasta»; «Incluir finalizados» no es ficha 16ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 fichas de los filtros activos > quitar una ficha borra solo ese filtro; la de fechas borra las dos 2ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 CA-05: los filtros viven solo en la dirección de la página > ida y vuelta por la dirección sin perder nada 23ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-14 Encuesta de satisfacción > CA-03 y CA-04 con modo anónimo no se ve quién respondió; se muestran promedios y distribución por pregunta 8711ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 CA-05: los filtros viven solo en la dirección de la página > sin filtros la dirección queda limpia 13ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 CA-05: los filtros viven solo en la dirección de la página > un enlace editado a mano con valores que no existen se ignora 1ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 CA-05: los filtros viven solo en la dirección de la página > ni la pantalla ni la lógica de filtros guardan nada en el navegador 40ms
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 evaluacion_para_rendir y rendir_evaluacion (CA-02, CA-03 y CA-05) > CA-02: solo una vez, antes de la fecha límite y con todas las respuestas 9001ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > CA-05: lo que hace otro usuario en su perfil no cambia la foto de Ana 9158ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 API: publicar exige tipo, lugar, organizador y contacto > al editar un borrador, evento_gestion dice qué falta para publicar 9921ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-04: solo el organizador del evento y solo de sus inscritos activos > un asistente no puede abrir la lista de inscritos 10015ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 CA-05: solo yo puedo cambiar o quitar mi foto > dado que no hay sesión, cuando se intenta cambiar una foto, entonces se pide iniciar sesión 9152ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-01: la organizadora marca la ubicación y se guardan latitud y longitud > dado que busca la dirección y elige la sugerencia, cuando guarda y publica, entonces se guarda ese punto junto al lugar 11560ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 datos de demostración de la HU-18 > hay cuentas de ejemplo con celular, con y sin permiso, y otras sin celular 11ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 datos de demostración de la HU-18 > reiniciar la demo sobre una base con datos no duplica ni cambia nada 92ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 el celular no sale en funciones públicas (visitante) > catálogo, detalle de cada evento, verificación de certificados, instituciones, sistema y medios de pago 120ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 el celular no sale para otras personas con sesión > otro asistente: su panel, el catálogo y los detalles con su sesión 34ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 el celular no sale para otras personas con sesión > el ponente ve sus eventos sin los celulares de los asistentes 10ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 el celular no sale para otras personas con sesión > un organizador de otra institución no ve celulares de quienes no están en sus eventos 44ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 el celular no sale para otras personas con sesión > la administración ve usuarios, resumen e historial sin celulares (ISP: no los necesita) 11ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 el organizador del evento: solo en la gestión y solo con permiso > asistencia, certificados y reporte no traen celulares 42ms
+ ✓ tests/cap102-privacidad-celular.test.ts > CAP-102 el organizador del evento: solo en la gestión y solo con permiso > en la gestión del evento ve el celular de quien dio permiso y no el de quien no lo dio 14ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Login (iniciar_sesion) > dado un correo y una contraseña correctos, cuando inicio sesión, entonces recibo un token y mi rol 128ms
+ ✓ tests/cap101-aceptacion-hu18.test.ts > HU-18 regla: el celular nunca aparece en funciones públicas ni en otras vistas > ni el catálogo, la página del evento, «Mis inscripciones», asistencia, certificados, reportes ni la lista del administrador 10081ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Login (iniciar_sesion) > dado el correo en mayúsculas, cuando inicio sesión, entonces también entra 102ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 guardar la foto con el módulo de almacenamiento (CAP-97) y la API (CAP-94) > CA-01: sube la foto a la carpeta de la persona y la ruta queda guardada en su perfil 13022ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Login (iniciar_sesion) > dada una contraseña incorrecta, cuando inicio sesión, entonces no entra y me dice cuántos intentos quedan 85ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Login (iniciar_sesion) > dado un correo que no existe, cuando inicio sesión, entonces responde igual que con una contraseña mala (no revela cuentas) 3ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Login (iniciar_sesion) > dada una cuenta suspendida, cuando inicio sesión con la contraseña correcta, entonces no entra y ve el motivo 253ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Registro (registrar_usuario) > dados datos válidos, cuando me registro, entonces la cuenta queda pendiente de confirmar y el celular normalizado 95ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Registro (registrar_usuario) > dada una cuenta recién registrada, cuando intento entrar sin confirmar el correo, entonces me pide confirmarlo 92ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Registro (registrar_usuario) > dado un correo ya registrado, cuando me registro, entonces lo rechaza 9ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Registro (registrar_usuario) > dado un contraseña corta, cuando me registro, entonces marca ese campo 6ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Registro (registrar_usuario) > dado un contraseña sin números, cuando me registro, entonces marca ese campo 5ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Registro (registrar_usuario) > dado un celular inválido, cuando me registro, entonces marca ese campo 3ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Registro (registrar_usuario) > dado un correo sin formato, cuando me registro, entonces marca ese campo 3ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Registro (registrar_usuario) > dado que no acepto la política de privacidad, cuando me registro, entonces no crea la cuenta 4ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Consulta de horarios (catalogo_eventos y detalle_evento) > dado el catálogo, cuando lo consulto, entonces cada evento trae inicio y fin, y vienen ordenados por fecha 35ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Consulta de horarios (catalogo_eventos y detalle_evento) > dado un rango de fechas, cuando filtro, entonces solo veo los eventos que empiezan en ese rango 108ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Consulta de horarios (catalogo_eventos y detalle_evento) > dada una fecha final anterior a la inicial, cuando filtro, entonces el sistema lo rechaza 4ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Consulta de horarios (catalogo_eventos y detalle_evento) > dados eventos ya terminados, cuando consulto, entonces solo aparecen si pido incluir los finalizados 24ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Consulta de horarios (catalogo_eventos y detalle_evento) > dado un programa con sesiones, cuando consulto el detalle, entonces las sesiones salen ordenadas por hora 133ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Trabajo extra · login > dados 5 intentos fallidos seguidos, cuando vuelvo a intentar con la contraseña correcta, entonces la cuenta está bloqueada 476ms
+ ✓ tests/cap127-login-registro-horarios.test.ts > CAP-127 Trabajo extra · login > dado un correo con espacios alrededor, cuando inicio sesión, entonces también entra 108ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-14 Encuesta de satisfacción > CA-05 la encuesta se cierra a los 7 días 8847ms
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 evaluacion_para_rendir y rendir_evaluacion (CA-02, CA-03 y CA-05) > CA-02: quien no está inscrito no la ve ni la rinde; un borrador no está disponible 7456ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > la base rechaza una ruta mal formada aunque se escriba directo en la tabla 7414ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 contra la búsqueda real (CAP-80) > CA-03: tipo + ubicación + modalidad se combinan 10784ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-04: solo el organizador del evento y solo de sus inscritos activos > si la inscripción se cancela, el organizador deja de ver el celular aunque haya consentimiento 7089ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 formulario: regla de publicación > con todo lleno no falta nada 7345ms
+ ✓ tests/cap96-aceptacion-hu17.test.ts > HU-17 dónde se ve la foto: perfil, menú e inscritos > el menú, el perfil y la lista de inscritos usan la ruta guardada con el mismo avatar 6405ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 guardar la foto con el módulo de almacenamiento (CAP-97) y la API (CAP-94) > CA-03: quitar la foto la deja en null y se vuelven a ver las iniciales 7068ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-01: la organizadora marca la ubicación y se guardan latitud y longitud > dado un evento presencial sin punto, cuando intenta publicar, entonces la pantalla y la API lo impiden con «ubicacion» 7744ms
+ ✓ tests/cap94-foto-usuario.test.ts > CAP-94 Foto del usuario > el organizador ve la foto de cada inscrito en la gestión del evento 7016ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > HU-14 Encuesta de satisfacción > regla: máximo 10 preguntas con escala de 1 a 5 7631ms
+ ✓ tests/hu21-evaluaciones-bd.test.ts > CAP-132 mis_evaluaciones y calificaciones_evento (CA-04 y CA-05) > cada participante ve solo su nota; el organizador ve la lista completa con pendientes 8954ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-01: el organizador crea la evaluación de su evento > dado su evento, cuando publica 10 preguntas con nota mínima 14, entonces queda abierta con esos datos 14ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-01: el organizador crea la evaluación de su evento > dado un evento ajeno, cuando otra organizadora intenta crearla, entonces se rechaza (PROHIBIDO) 42ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-01: el organizador crea la evaluación de su evento > dada una pregunta con 6 opciones o sin respuesta correcta, entonces se rechaza con el campo marcado 17ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-02: solo un participante confirmado, una vez y antes de la fecha límite > dada una cuenta sin inscripción, cuando intenta verla o rendirla, entonces se rechaza 9ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-02: solo un participante confirmado, una vez y antes de la fecha límite > dada una inscripción pendiente de pago, cuando intenta rendirla, entonces se rechaza 5ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-02: solo un participante confirmado, una vez y antes de la fecha límite > dada Ana confirmada, cuando la rinde dos veces, entonces la segunda falla (YA_RENDIDA) 19ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 formulario: regla de publicación > marca cada campo vacío con su mensaje (los espacios cuentan como vacío) 7996ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-03: la nota se calcula en el servidor de 0 a 20 > dadas 10 preguntas y 8 aciertos, entonces la nota es 16 y con nota mínima 14 aprueba 17ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-03: la nota se calcula en el servidor de 0 a 20 > dada una nota mínima de 17, entonces la misma nota 16 sale desaprobada 252ms
+ ✓ tests/cap114-ejemplos.test.ts > CAP-114 ejemplos del Sprint 2 > el catálogo muestra los 4 eventos de ejemplo, próximos y con tipo, organizador y contacto (HU-02 y HU-15) 99ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-03: la nota se calcula en el servidor de 0 a 20 > dado que el navegador envía una «nota» propia, entonces el servidor la ignora y calcula la suya 231ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 reglas de archivo (HU-17 CA-01 y CA-02) > acepta JPG, PNG y WEBP de hasta 2 MB 11ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 reglas de archivo (HU-17 CA-01 y CA-02) > rechaza otro tipo con el texto del diseño 3ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 reglas de archivo (HU-17 CA-01 y CA-02) > rechaza más de 2 MB diciendo cuánto pesa 13ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 reglas de archivo (HU-17 CA-01 y CA-02) > un archivo apenas mayor a 2 MB no dice «2,0 MB»: el peso se redondea hacia arriba (H-01 de CAP-96) 1ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 reglas de archivo (HU-17 CA-01 y CA-02) > la ruta va en la carpeta de la persona, con el formato de capa.foto_valida, y nunca se repite 29ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 contrato Almacenamiento · local > subir devuelve la ruta y url permite mostrar el archivo 12ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 contrato Almacenamiento · local > nunca reemplaza un archivo que ya existe 10ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 contrato Almacenamiento · local > un archivo inválido se rechaza antes de subir 12ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 contrato Almacenamiento · supabase > subir devuelve la ruta y url permite mostrar el archivo 5ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 CA-04: solo el organizador del evento y solo de sus inscritos activos > la lista de espera no trae el celular 8471ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 contra la búsqueda real (CAP-80) > CA-04: sin coincidencias la lista llega vacía (la pantalla muestra «No se encontraron eventos») 8623ms
+ ✓ tests/cap114-ejemplos.test.ts > CAP-114 ejemplos del Sprint 2 > los presenciales y el mixto tienen punto en el mapa, flyer e imagen del lugar; el virtual no tiene mapa (HU-19 y HU-20) 9ms
+ ✓ tests/cap114-ejemplos.test.ts > CAP-114 ejemplos del Sprint 2 > las imágenes de ejemplo se sirven desde public/ejemplos en modo local; otras rutas no 5ms
+ ✓ tests/cap114-ejemplos.test.ts > CAP-114 ejemplos del Sprint 2 > hay fotos de perfil y celulares de ejemplo; el organizador solo ve el celular de quien lo comparte (HU-17 y HU-18) 139ms
+ ✓ tests/cap114-ejemplos.test.ts > CAP-114 ejemplos del Sprint 2 > la organización tiene los tres medios de pago y la bandeja muestra dos pagos de ejemplo por verificar (HU-16) 9ms
+ ✓ tests/cap114-ejemplos.test.ts > CAP-114 ejemplos del Sprint 2 > el pago de ejemplo de Ana se puede aprobar como uno real 15ms
+ ✓ tests/cap114-ejemplos.test.ts > CAP-114 ejemplos del Sprint 2 > volver a sembrar no duplica eventos, inscripciones ni pagos 7ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-03: la nota se calcula en el servidor de 0 a 20 > dado que pasó la fecha límite, cuando Luis intenta rendirla, entonces se rechaza (CERRADA) 407ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-04: el organizador ve las calificaciones de su evento > dado que Ana rindió y Luis no, entonces la lista muestra la nota de Ana y a Luis pendiente 26ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-04: el organizador ve las calificaciones de su evento > dada otra organizadora, cuando pide esas calificaciones, entonces se rechaza 34ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-05: privacidad de las notas y de las respuestas correctas > dado Luis antes de rendir, entonces las preguntas le llegan sin el campo «correcta» 11ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-05: privacidad de las notas y de las respuestas correctas > dado Luis, cuando pide sus evaluaciones o las calificaciones, entonces no ve la nota de Ana 9ms
+ ✓ tests/hu21-aceptacion-evaluaciones.test.ts > HU-21 CA-05: privacidad de las notas y de las respuestas correctas > dado que Ana ya rindió, entonces su resultado no trae las respuestas correctas 5ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 contrato Almacenamiento · supabase > nunca reemplaza un archivo que ya existe 3ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 contrato Almacenamiento · supabase > un archivo inválido se rechaza antes de subir 5ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 detalles de cada implementación > Supabase sube con el tipo del archivo, sin reemplazar y con caché larga 7ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 detalles de cada implementación > la local devuelve null para un archivo que no tiene 1ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 detalles de cada implementación > la local devuelve el mismo archivo que se subió 633ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-01: la organizadora marca la ubicación y se guardan latitud y longitud > dado un evento mixto sin punto, cuando intenta publicar, entonces también se impide 7884ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 guardar la foto con el módulo de almacenamiento (CAP-97) y la API (CAP-94) > si no se tocó la foto, no se manda foto_url y la foto guardada se conserva 8657ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 elegir el flyer y la imagen del lugar (CA-01 y CA-04) > CA-01: un JPG, PNG o WEBP de hasta 3 MB muestra la vista previa 44ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 elegir el flyer y la imagen del lugar (CA-01 y CA-04) > CA-04: otro tipo se rechaza diciendo el motivo, con el nombre de la imagen 4ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 elegir el flyer y la imagen del lugar (CA-01 y CA-04) > CA-04: más de 3 MB se rechaza diciendo cuánto pesa (el texto de la ficha CAP-108) 7ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 elegir el flyer y la imagen del lugar (CA-01 y CA-04) > un rechazo no borra el flyer que ya estaba elegido 10ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 elegir el flyer y la imagen del lugar (CA-01 y CA-04) > «Quitar» sin vista previa marca el flyer guardado para quitarlo; con vista previa vuelve al guardado 10ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 elegir el flyer y la imagen del lugar (CA-01 y CA-04) > code smells (diap. 33): la foto de perfil usa el mismo reductor con su límite de 2 MB 5ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 qué se sube y qué se manda a guardar_imagenes_evento > CA-01: el flyer nuevo se comprime DESPUÉS de validar y se sube a la carpeta del evento 17ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 qué se sube y qué se manda a guardar_imagenes_evento > quitar manda la ruta en null; solo cambiar la descripción manda solo la descripción 2ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 qué se sube y qué se manda a guardar_imagenes_evento > sin cambios no se llama a la API 12ms
+ ✓ tests/reinicio-demo.test.ts > reiniciar_demo.sql deja la demo como recién sembrada 11226ms
+ ✓ tests/cap77-validaciones-evento.test.ts > CAP-77 formulario: regla de publicación > el lugar solo se exige en eventos presenciales o mixtos 7372ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 contra la búsqueda real (CAP-80) > un rango al revés no rompe la búsqueda: se ignora la fecha y se siguen viendo eventos 8088ms
+ ✓ tests/cap99-celular-usuario.test.ts > CAP-99 regla: el celular nunca sale por funciones públicas ni de otros roles > ni el catálogo, ni el detalle, ni «Mis inscripciones», ni la lista del administrador lo traen 8328ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-01: la organizadora marca la ubicación y se guardan latitud y longitud > dado un borrador sin punto, cuando lo guarda, entonces se guarda y la gestión dice que falta la ubicación 6758ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 bucket de fotos (migración) > en PGlite (sin Storage) no hace nada y no falla 9166ms
+ ✓ tests/cap97-almacenamiento.test.ts > CAP-97 bucket de fotos (migración) > el bucket limita tipo y tamaño y no permite reemplazar ni borrar 1ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 guardar la foto con el módulo de almacenamiento (CAP-97) y la API (CAP-94) > CA-05: no se puede usar como foto propia un archivo de la carpeta de otra persona 6731ms
+ ✓ tests/hu10-14-reportes-programa-admin-encuesta.test.ts > Datos de demostración > siembra eventos en todas las fases y se puede ingresar con cada rol 14510ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 contra la búsqueda real (CAP-80) > CA-05: un visitante sin sesión busca y no queda ninguna fila nueva en la base de datos 5388ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 pantalla > el panel tiene etiqueta visible en cada filtro y los cuatro tipos 32ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 pantalla > con el rango al revés el campo «Hasta» queda marcado y dice por qué 5ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 pantalla > la barra dice cuántos eventos hay y cada ficha tiene su botón para quitarla 5ms
+ ✓ tests/cap81-filtros-catalogo.test.ts > CAP-81 pantalla > CA-04: con filtros y sin resultados dice «No se encontraron eventos» y ofrece limpiar 3ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 de punta a punta con la base de datos (CA-01, CA-03 y CA-05) > CA-01 y CA-03: lo subido se guarda y un visitante sin sesión lo recibe en el catálogo y en la página 7828ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 reglas del bucket «eventos» (HU-20 CA-01 y CA-04) > acepta JPG, PNG y WEBP de hasta 3 MB 6ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 reglas del bucket «eventos» (HU-20 CA-01 y CA-04) > rechaza otros tipos y lo que pasa de 3 MB, diciendo cuánto pesa 1ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 reglas del bucket «eventos» (HU-20 CA-01 y CA-04) > las fotos de perfil siguen con su límite de 2 MB 1ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 reglas del bucket «eventos» (HU-20 CA-01 y CA-04) > la ruta va en la carpeta del evento, con la forma que acepta la base de datos (CAP-109) 7ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket «eventos» en la implementación local (LSP) > sube a la carpeta del evento y devuelve una dirección para mostrarla 3ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket «eventos» en la implementación local (LSP) > no sube un archivo que no cumple las reglas 7ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket «eventos» en la implementación local (LSP) > un archivo ya subido no se reemplaza 1ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket «eventos» en la implementación supabase (LSP) > sube a la carpeta del evento y devuelve una dirección para mostrarla 3ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket «eventos» en la implementación supabase (LSP) > no sube un archivo que no cumple las reglas 7ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket «eventos» en la implementación supabase (LSP) > un archivo ya subido no se reemplaza 2ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket en Supabase coincide con el módulo > público, 3 MB y los mismos tipos que REGLAS.eventos 1ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket en Supabase coincide con el módulo > lectura pública y subir solo archivos nuevos en carpetas con forma de id de evento; sin actualizar ni borrar 2ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 el bucket en Supabase coincide con el módulo > en PGlite (sin Storage) no hace nada y no falla 0ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 compresión antes de subir > reduce el lado mayor a 1600 px conservando la proporción y nunca agranda 2ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 compresión antes de subir > usa WEBP con calidad 0,82 por defecto 1ms
+ ✓ tests/cap112-bucket-eventos.test.ts > CAP-112 compresión antes de subir > si no puede comprimir (sin navegador o tipo no soportado), devuelve el archivo original 1ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 estado del pago y mensaje de WhatsApp (CA-01 a CA-04) > el estado visible sale del último pago con número de operación 17ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 estado del pago y mensaje de WhatsApp (CA-01 a CA-04) > un intento de la pasarela simulada (sin número de operación) no cuenta como pago manual 1ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 estado del pago y mensaje de WhatsApp (CA-01 a CA-04) > CA-01: el enlace de WhatsApp lleva el nombre, el evento y el monto 9ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 estado del pago y mensaje de WhatsApp (CA-01 a CA-04) > el número de operación usa la misma regla que la API (CAP-89) 1ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 estado del pago y mensaje de WhatsApp (CA-01 a CA-04) > los paneles reciben textos vacíos en vez de null 9ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 registrar el pago (CA-02) > sin número de operación ni captura no llama a la API y dice qué falta 5ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 registrar el pago (CA-02) > una captura de más de 3 MB se rechaza con lo que pesa 6ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 registrar el pago (CA-02) > comprime después de validar, sube a la carpeta de la inscripción y manda lo que pide la API 10ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · login (validarIngreso) > dado un correo y una contraseña escritos, cuando valido, entonces no hay errores 8ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · login (validarIngreso) > dado que falta el correo o la contraseña, cuando valido, entonces pide cada uno 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · login (validarIngreso) > dado un correo sin formato válido, cuando valido, entonces lo marca sin llamar al servidor 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · contraseña (misma regla que capa.password_valida) > «Clave2026x» es válida: true 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · contraseña (misma regla que capa.password_valida) > «abc12345» es válida: true 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · contraseña (misma regla que capa.password_valida) > «Ñandú2026» es válida: true 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · contraseña (misma regla que capa.password_valida) > «Clave1» es válida: false 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · contraseña (misma regla que capa.password_valida) > «12345678» es válida: false 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · contraseña (misma regla que capa.password_valida) > «clavesinnumero» es válida: false 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · contraseña (misma regla que capa.password_valida) > «» es válida: false 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · contraseña (misma regla que capa.password_valida) > informa cada regla por separado para la lista de comprobación del formulario 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · registro (validarRegistro) > dado un formulario completo y la política aceptada, cuando valido, entonces no hay errores 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · registro (validarRegistro) > dado un formulario vacío, cuando valido, entonces marca cada campo obligatorio 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · registro (validarRegistro) > dado un organizador sin institución, cuando valido, entonces pide la institución 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · registro (validarRegistro) > dado un celular inválido, cuando valido, entonces usa el mismo mensaje que el resto del sistema (CAP-99) 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 TDD · registro (validarRegistro) > acepta un correo con espacios alrededor, porque se recortan antes de validar 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 Trabajo extra · casos límite de la validación > una contraseña de exactamente 8 caracteres con letras y números es válida; una de 7 no 1ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 Trabajo extra · casos límite de la validación > «ana@@unsaac.edu.pe» no es un correo válido 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 Trabajo extra · casos límite de la validación > «ana@unsaac» no es un correo válido 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 Trabajo extra · casos límite de la validación > «ana unsaac@edu.pe» no es un correo válido 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 Trabajo extra · casos límite de la validación > «@unsaac.edu.pe» no es un correo válido 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 Trabajo extra · casos límite de la validación > la contraseña no se recorta: espacios también cuentan como algo escrito en el login 0ms
+ ✓ tests/cap127-tdd-validacion-cuenta.test.ts > CAP-127 Trabajo extra · casos límite de la validación > un nombre con solo espacios cuenta como vacío 0ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-02: la página muestra el mapa, la dirección y la fecha y hora de inicio > dado un evento presencial con punto, cuando el visitante abre la página, entonces ve el mapa, la dirección y la hora en Lima 5131ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 guardar la foto con el módulo de almacenamiento (CAP-97) y la API (CAP-94) > la lista de inscritos del organizador trae la foto de cada asistente 5112ms
+ ✓ tests/cap107-proveedor-mapas.test.ts > CAP-107 cabeceras de Vercel para el mapa > todas las páginas envían el origen al pedir mosaicos y direcciones (lo piden OpenStreetMap y Nominatim) 4ms
+ ✓ tests/cap107-proveedor-mapas.test.ts > CAP-107 cabeceras de Vercel para el mapa > si alguna vez se agrega una política de contenido, debe dejar cargar los mosaicos y la búsqueda 1ms
+ ✓ tests/cap107-proveedor-mapas.test.ts > CAP-107 cabeceras de Vercel para el mapa > se mantienen las cabeceras que ya había (cámara para el escáner de QR y caché de los archivos del build) 1ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 avatar en el menú, el perfil y los inscritos > sin ruta muestra las iniciales 24ms
+ ✓ tests/cap95-foto-perfil.test.ts > CAP-95 avatar en el menú, el perfil y los inscritos > el menú y la lista de inscritos usan el mismo AvatarUsuario 14ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 de punta a punta con la base de datos (CA-01, CA-03 y CA-05) > CA-05: otro organizador no puede poner imágenes en este evento 4974ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 pantallas > el texto alternativo nunca queda vacío 1ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-02: la página muestra el mapa, la dirección y la fecha y hora de inicio > dado un evento mixto con punto, entonces también muestra el mapa 4560ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 de punta a punta con la base de datos > CA-02 y CA-03: registra, aparece en la bandeja y al aprobar se ve «aprobado» 6287ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 quién puede ver una captura (ruta_comprobante_autorizada) > la dueña y la administración pueden verla 6340ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 pantallas > CA-01: en el catálogo, la fila con flyer muestra la miniatura y la fila sin flyer el bloque de fecha 4750ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 punto del evento y «Cómo llegar» (CA-02 y CA-03) > lee el punto que devuelve la API; sin coordenadas no hay punto 14ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 punto del evento y «Cómo llegar» (CA-02 y CA-03) > redondea a 6 decimales, como guarda la base de datos 2ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 punto del evento y «Cómo llegar» (CA-02 y CA-03) > «Cómo llegar» abre las indicaciones de Google Maps hacia el punto 0ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 punto del evento y «Cómo llegar» (CA-02 y CA-03) > el centro inicial del formulario es el Cusco 2ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-02: la página muestra el mapa, la dirección y la fecha y hora de inicio > dado un evento publicado antes de la HU-19 (sin punto), entonces se ve la dirección con un aviso y sin mapa 4479ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 página del evento (CA-02 a CA-04) > CA-02: muestra el mapa, la dirección y la fecha y hora de inicio en hora de Lima 31ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 página del evento (CA-02 a CA-04) > CA-03: «Cómo llegar» abre Google Maps en otra pestaña y dice a dónde lleva 6ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 página del evento (CA-02 a CA-04) > CA-04: un evento virtual no muestra nada 1ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 página del evento (CA-02 a CA-04) > sin punto marcado se ve la dirección con un aviso, sin mapa ni botón 2ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 selector de ubicación en el formulario (CA-01) > sin punto: campo de lugar con su ayuda y la instrucción sobre el mapa 5ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 selector de ubicación en el formulario (CA-01) > al escribir muestra las sugerencias como lista de opciones accesible 2ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 selector de ubicación en el formulario (CA-01) > mientras busca y cuando no encuentra, lo dice y sugiere tocar el mapa 2ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 selector de ubicación en el formulario (CA-01) > con punto: muestra las coordenadas legibles y el botón para quitarlo, sin la instrucción 3ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 selector de ubicación en el formulario (CA-01) > un error del punto (CA-05) se anuncia y marca el mapa 2ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 selector de ubicación en el formulario (CA-01) > un error del lugar reemplaza la ayuda y marca el campo 3ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 selector de ubicación en el formulario (CA-01) > las sugerencias largas no ensanchan el formulario en celular 3ms
+ ✓ tests/cap103-mapa-diseno.test.ts > CAP-103 coordenadas legibles > usa hemisferio y coma decimal con 4 decimales (unos 11 m) 0ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 de punta a punta con la base de datos > CA-04: al rechazar se ve el motivo y se puede volver a enviar 4865ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 quién puede ver una captura (ruta_comprobante_autorizada) > el organizador del evento, otra asistente y un visitante sin sesión no pueden 5097ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 pantallas > CA-03: en la página del evento, el visitante ve el flyer antes del botón y la imagen del lugar en la ubicación 4782ms
+ ✓ tests/cap110-flyer-pantallas.test.ts > CAP-110 pantallas > CA-01 y CA-02: el formulario de un evento nuevo tiene el flyer y la imagen del lugar 30ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 elegir el medio (CA-01) > los tres medios salen de una sola lista (OCP), en un grupo de radio accesible 25ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 un panel por medio (Strategy) > Yape: el QR con su descripción, el monto en soles y el titular 3ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 un panel por medio (Strategy) > transferencia: banco, cuenta, CCI y titular, con «Copiar» en la cuenta y el CCI 4ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 un panel por medio (Strategy) > WhatsApp: muestra el mensaje preparado y abre wa.me en otra pestaña 2ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 un panel por medio (Strategy) > si la administración no configuró un medio, se dice en vez de mostrar datos vacíos 1ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 registrar el pago (CA-02) > número de operación, captura sin descripción pública y el botón de enviar 4ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 registrar el pago (CA-02) > los errores del número y de la captura se anuncian 6ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 estados del pago (CA-02 a CA-04) > por verificar, aprobado y rechazado con su motivo y la opción de reenviar 3ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 administración (CA-03, CA-04 y CA-06) > cada pago muestra la persona, el evento, el monto, el medio, la operación y su captura, con aprobar y rechazar 4ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 administración (CA-03, CA-04 y CA-06) > sin pagos por verificar lo dice 1ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 administración (CA-03, CA-04 y CA-06) > rechazar pide un motivo y ofrece los frecuentes 2ms
+ ✓ tests/cap88-pago-diseno.test.ts > CAP-88 administración (CA-03, CA-04 y CA-06) > la configuración tiene el QR, la cuenta, el CCI, el titular y el WhatsApp 6ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-03: «Cómo llegar» lleva al punto correcto > dado el punto elegido en la búsqueda, cuando el visitante pulsa «Cómo llegar», entonces Google Maps recibe exactamente ese punto 4823ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 regla del celular (una sola para registro y perfil) > CA-01: 9 dígitos que empiezan con 9; espacios, guiones y +51 se limpian 5ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 punto del evento y «Cómo llegar» (CA-02 y CA-03) > con el punto de la API, la página muestra el bloque con el mapa y el botón 6015ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-01: buscar por tema > dado el tema «robótica», cuando busco, entonces solo salen los eventos publicados que lo tienen en el nombre 31ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-01: buscar por tema > dado un tema que está solo en la descripción, cuando busco, entonces también aparece 11ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-01: buscar por tema > dado el tema en mayúsculas o con espacios alrededor, cuando busco, entonces el resultado es el mismo 7ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-01: buscar por tema > dado el nombre de la institución organizadora, cuando busco, entonces salen sus eventos 14ms
+ □ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-01: buscar por tema > dado «robotica» sin tilde, cuando busco, entonces debería encontrar «Robótica» (H-01)
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-02: rango de fechas > dado un rango de un solo día, cuando filtro, entonces entran los eventos que inician ese día en hora de Lima, también a las 23:30 9ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-02: rango de fechas > dado el día siguiente, cuando filtro, entonces entra el que inicia a las 00:30 y no los del día anterior 6ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-02: rango de fechas > dado un rango, cuando un evento empezó antes y sigue durante el rango, entonces no aparece (solo cuenta el inicio) 7ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-02: rango de fechas > dado solo «desde» o solo «hasta», cuando filtro, entonces el rango queda abierto del otro lado 8ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-02: rango de fechas > dado un rango al revés, cuando filtro, entonces la pantalla no manda las fechas y la búsqueda no falla 9ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 búsqueda de direcciones (CA-01) > pide a Nominatim en español, solo en Perú y con el texto codificado 9ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 búsqueda de direcciones (CA-01) > con menos de 3 letras no busca 2ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 búsqueda de direcciones (CA-01) > si el servicio falla, lo dice 4ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 regla de publicación en el formulario (CA-01 y CA-04) > sin punto en un evento presencial o mixto falta «ubicacion»; en uno virtual, no 2ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-03: tipo, ubicación y «Virtual», combinados > dado el tipo taller, cuando filtro, entonces solo salen talleres 5ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-03: tipo, ubicación y «Virtual», combinados > dada una ubicación escrita en minúsculas, cuando filtro, entonces salen los eventos de ese lugar 4ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-03: tipo, ubicación y «Virtual», combinados > dado «Virtual», cuando filtro, entonces solo salen los eventos virtuales 4ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-03: tipo, ubicación y «Virtual», combinados > dados tema, tipo, ubicación, precio y fechas a la vez, cuando filtro, entonces se cumplen todos 8ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-03: tipo, ubicación y «Virtual», combinados > dados filtros que se contradicen (virtual en Perayoc), cuando filtro, entonces no sale nada 5ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-04: sin coincidencias > dada una búsqueda sin coincidencias, cuando se aplica, entonces se muestra «No se encontraron eventos» y la opción de limpiar 52ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-04: sin coincidencias > dado el estado vacío, cuando pulso «Limpiar filtros», entonces vuelven todos los eventos publicados 16ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-05: visitante sin sesión (ético, AG-C01.2) > dado un visitante sin sesión, cuando busca varias veces, entonces la búsqueda funciona y ninguna tabla cambia 95ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-05: visitante sin sesión (ético, AG-C01.2) > dado un token inventado, cuando busca, entonces se ignora: no da error ni cambia el resultado 10ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-05: visitante sin sesión (ético, AG-C01.2) > dados los filtros del panel, cuando se arma la consulta, entonces solo viajan filtros y ningún dato de la persona 1ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 CA-05: visitante sin sesión (ético, AG-C01.2) > dado el resultado público, cuando lo recibe el visitante, entonces no trae datos de las personas inscritas 9ms
+ ✓ tests/cap82-aceptacion-hu15.test.ts > HU-15 regla de negocio: solo eventos publicados > dado un borrador y un evento cancelado que cumplen todos los filtros, cuando busco, entonces no aparecen 4ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Avatar > CA-03: sin foto muestra las iniciales 25ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Avatar > con foto muestra la imagen 5ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Avatar > el tono oscuro sirve para el menú granate 2ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Avatar > un nombre vacío no deja el avatar en blanco 2ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Selector de foto > sin foto: botón «Subir foto», ayuda con formatos y tamaño, sin «Quitar» 7ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Selector de foto > con foto: «Cambiar foto» y «Quitar foto» 2ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Selector de foto > CA-01 vista previa: insignia y aviso de que falta guardar 2ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Selector de foto > cargando: marca ocupado y desactiva los botones 2ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Selector de foto > CA-02 archivo rechazado: muestra el motivo como alerta accesible 4ms
+ ✓ tests/cap93-avatar-selector.test.ts > CAP-93 Selector de foto > solo acepta los formatos del criterio CA-01 3ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 de punta a punta con la base de datos > la pantalla de pago se dibuja con los datos reales: medios, QR de Yape y formulario 5211ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 pantallas > Strategy y OCP: cada medio del diseño tiene su panel, y el de WhatsApp abre wa.me 2ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 pantallas > CA-02: con un pago por verificar se ve el estado y no el formulario 5ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 pantallas > CA-04: rechazado muestra el motivo y «Volver a enviar» 6ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 pantallas > la pasarela simulada solo se ofrece en modo demostración 12ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 pantallas > SRP: la pasarela simulada salió de Mis inscripciones; la lista lleva a la pantalla de pago 15ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 pantallas > CA-06: la bandeja de Administración muestra cada pago con aprobar y rechazar 10ms
+ ✓ tests/cap90-pago-real.test.ts > CAP-90 pantallas > D-02 (CAP-91): un pago de una inscripción cancelada se ve marcado para coordinar la devolución 5ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 un solo componente de imagen (cohesión) > el flyer se ve entero (contain); la foto del lugar se recorta (cover) 19ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 un solo componente de imagen (cohesión) > carga diferida y con su texto alternativo 2ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 catálogo (CA-01) > con flyer: la miniatura con el día encima, para no perder la fecha 4ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 catálogo (CA-01) > sin flyer: el bloque de fecha de siempre, sin imagen inventada 3ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 catálogo (CA-01) > la miniatura mide lo mismo que el bloque de fecha (los títulos quedan alineados) 2ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 página del evento (CA-01 a CA-03) > el flyer va en un panel con «Ver flyer completo» en otra pestaña 3ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 página del evento (CA-01 a CA-03) > sin flyer no se muestra nada 1ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 página del evento (CA-01 a CA-03) > CA-02: la imagen del lugar va en el bloque de ubicación, junto al mapa 5ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 página del evento (CA-01 a CA-03) > la imagen del lugar también se ve si el evento no tiene punto en el mapa 3ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 página del evento (CA-01 a CA-03) > sin texto alternativo, la imagen se describe con su nombre, nunca vacía 2ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 carga en el formulario > vacío: «Subir imagen», formatos y peso, solo JPG/PNG/WEBP, sin «Quitar» ni descripción 4ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 carga en el formulario > con vista previa: «Cambiar», «Quitar», el aviso de guardar y el campo de descripción 3ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 carga en el formulario > archivo rechazado: el motivo como alerta, en lugar de la ayuda 1ms
+ ✓ tests/cap108-flyer-diseno.test.ts > CAP-108 carga en el formulario > subiendo: lo dice y desactiva las acciones 3ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 formulario del organizador (CA-01) > un formulario completo no tiene errores y se envía recortado 8ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 formulario del organizador (CA-01) > marca cada problema en su campo o en su pregunta 1ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 formulario del organizador (CA-01) > una pregunta nueva empieza con dos opciones vacías y sin correcta 1ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 nota y situación del participante (CA-03 y CA-05) > la nota se muestra con dos decimales y coma 1ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 nota y situación del participante (CA-03 y CA-05) > en Mis inscripciones: pendiente, rendida o cerrada 1ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 nota y situación del participante (CA-03 y CA-05) > la pantalla para rendir muestra las opciones y nunca la respuesta correcta 44ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 nota y situación del participante (CA-03 y CA-05) > cuando ya la rindió, muestra la nota y si aprobó 5ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 calificaciones del organizador (CA-04) > la tabla muestra la nota, el resultado y los pendientes 7ms
+ ✓ tests/hu21-evaluaciones-pantallas.test.ts > CAP-133 calificaciones del organizador (CA-04) > el Excel lleva encabezado, una fila por participante y el resumen 2ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 quién puede ver una captura (ruta_comprobante_autorizada) > una ruta que no es de ningún pago no se autoriza 4935ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 el bucket privado en Supabase coincide con el módulo > privado, 3 MB y los mismos tipos que REGLAS.comprobantes 4ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 el bucket privado en Supabase coincide con el módulo > solo se puede subir a una carpeta con forma de id de inscripción; nadie lee, cambia ni borra con la clave pública 1ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 el bucket privado en Supabase coincide con el módulo > los otros buckets siguen siendo públicos 0ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 lectura con enlace firmado (LSP con las dos implementaciones) > en Supabase, un comprobante se pide firmado y nunca con la dirección pública 5ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 lectura con enlace firmado (LSP con las dos implementaciones) > sin quien firme, o si la sesión no puede verlo, no hay dirección 3ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 lectura con enlace firmado (LSP con las dos implementaciones) > las fotos y los flyers siguen con su dirección pública 1ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 lectura con enlace firmado (LSP con las dos implementaciones) > en modo local, el comprobante se sube y se ve igual que los demás archivos 3ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 la Edge Function «url-comprobante» > pregunta a la base de datos con la sesión y solo después firma, por 60 segundos 2ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 la Edge Function «url-comprobante» > la clave de servicio solo se lee en el servidor, nunca en el código del navegador 14ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 revisión de diseño de la HU-16 > code smells (diap. 33): los medios de pago son los mismos en la base, el diseño y la pantalla 5ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 revisión de diseño de la HU-16 > la pasarela simulada responde solo en modo demostración (Sprint 1) y la pantalla solo la ofrece ahí 13ms
+ ✓ tests/cap92-comprobantes.test.ts > CAP-92 revisión de diseño de la HU-16 > Adapter (diap. 126–132): la pasarela simulada vive en un solo componente, el punto que se reemplaza por una externa 9ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CampoCelular (registro y perfil) > CA-01: campo numérico de 9 dígitos con prefijo +51 y la ayuda del formato 26ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CampoCelular (registro y perfil) > CA-01: con error, el campo se resalta y el motivo se anuncia 4ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CampoCelular (registro y perfil) > CA-02: el consentimiento va en el mismo grupo que el dato y explica para qué se usa 3ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CampoCelular (registro y perfil) > CA-02: la casilla empieza sin marcar (el permiso es explícito) 4ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CampoCelular (registro y perfil) > CA-03: al retirar el permiso en el perfil, avisa qué pasará al guardar 4ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CeldaCelular (lista de inscritos) > CA-05: con permiso muestra el número legible y el botón de WhatsApp 23ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CeldaCelular (lista de inscritos) > CA-02: sin permiso muestra «No compartido» y ningún enlace 3ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CeldaCelular (lista de inscritos) > sin enlace de WhatsApp, solo muestra el número 2ms
+ ✓ tests/cap98-celular-diseno.test.ts > CAP-98 CeldaCelular (lista de inscritos) > el formato agrupa de tres en tres solo si hay 9 dígitos 2ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-03: «Cómo llegar» lleva al punto correcto > dado que la organizadora mueve el punto, entonces el enlace apunta al punto nuevo 4086ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 regla de publicación en el formulario (CA-01 y CA-04) > el formulario marca los mismos campos, en el mismo orden, que la API (CAP-104) 3904ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 el proveedor queda detrás del componente propio (Adapter y DIP) > solo MapaLeaflet.tsx importa Leaflet 116ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 el proveedor queda detrás del componente propio (Adapter y DIP) > la página del evento y el formulario usan MapaEvento con el diseño de CAP-103 7ms
+ ✓ tests/cap105-mapa.test.ts > CAP-105 el proveedor queda detrás del componente propio (Adapter y DIP) > MapaEvento carga Leaflet aparte (lazy) y mientras tanto dice «Cargando mapa…» 3ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 regla del celular (una sola para registro y perfil) > CA-01: otro formato se rechaza con el mismo texto que da la API 4953ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 regla del celular (una sola para registro y perfil) > en el registro es obligatorio 3ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 regla del celular (una sola para registro y perfil) > CA-03 en el perfil: una cuenta antigua puede seguir sin celular, salvo que quiera compartirlo 1ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 regla del celular (una sola para registro y perfil) > CA-03 en el perfil: quien ya tiene celular lo puede cambiar pero no borrar 0ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 enlace de WhatsApp (CA-05) > va a wa.me con el +51 y un saludo con el primer nombre y el evento 0ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 registro > pide el celular después del correo y antes de la contraseña, con la casilla de permiso sin marcar 33ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 registro > la política de privacidad menciona el celular y cómo retirar el permiso 3ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 Mi perfil > HU-17 CA-04 y HU-18 CA-03: muestra el celular guardado y si lo comparte 8ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 Mi perfil > una cuenta antigua sin celular lo ve como opcional 5ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-04: un evento virtual no muestra mapa > dado un evento virtual, cuando se publica sin lugar ni punto, entonces la página no muestra el bloque 3238ms
+ ✓ tests/cap100-celular-pantallas.test.ts > CAP-100 lista de inscritos (CA-02 y CA-05) con la API real (CAP-99) > con permiso: número y botón de WhatsApp; sin permiso: «No compartido» y sin número 3256ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-04: un evento virtual no muestra mapa > dado un evento presencial con punto, cuando pasa a virtual, entonces el punto se borra y desaparece el mapa 2419ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-05: coordenadas fuera de rango se rechazan > dado (91, -71.9), cuando se guarda, entonces se rechaza y no se guarda nada 2613ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-05: coordenadas fuera de rango se rechazan > dado (-13.5, 181), cuando se guarda, entonces se rechaza y no se guarda nada 2226ms
+ ✓ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-05: coordenadas fuera de rango se rechazan > dado (-13.5, -431.97), cuando se guarda, entonces se rechaza y no se guarda nada 2296ms
+ □ tests/cap106-aceptacion-hu19.test.ts > HU-19 CA-05: coordenadas fuera de rango se rechazan > dado un toque en el mapa arrastrado más allá del borde, entonces la longitud se normaliza antes de guardar (H-01)
+
+ Test Files  44 passed (44)
+      Tests  637 passed | 4 todo (641)
+   Start at  16:19:16
+   Duration  278.94s (tests 82%, import 17%)
+
+EXIT=0
