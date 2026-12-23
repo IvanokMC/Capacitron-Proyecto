@@ -29,6 +29,8 @@ import demoCelulares from '../../../supabase/migrations/20261123000001_demo_celu
 import ejemplosSprint2 from '../../../supabase/migrations/20261124000001_ejemplos_sprint2.sql?raw'
 // CAP-132 (Carlos): evaluaciones de conocimiento con calificaciones (HU-21)
 import evaluaciones from '../../../supabase/migrations/20261219000001_evaluaciones.sql?raw'
+// CAP-113 (Carlos): la búsqueda del catálogo no distingue tildes (HU-15)
+import busquedaSinTildes from '../../../supabase/migrations/20261223000001_busqueda_sin_tildes.sql?raw'
 
 interface Ejecutor {
   exec(sql: string): Promise<unknown>
@@ -58,7 +60,7 @@ exception when others then
 end $$;
 `
 
-const SQL = [esquema, funcionesBase, funcionesOperacion, demo, endurecimiento, camposEvento, validacionesEvento, fotoUsuario, camposPublicos, busquedaCatalogo, celularUsuario, coordenadasEvento, imagenesEvento, pagosManuales, bucketComprobantes, demoCelulares, ejemplosSprint2, evaluaciones, RPC_LOCAL]
+const SQL = [esquema, funcionesBase, funcionesOperacion, demo, endurecimiento, camposEvento, validacionesEvento, fotoUsuario, camposPublicos, busquedaCatalogo, celularUsuario, coordenadasEvento, imagenesEvento, pagosManuales, bucketComprobantes, demoCelulares, ejemplosSprint2, evaluaciones, busquedaSinTildes, RPC_LOCAL]
 
 /** Huella del SQL: si cambia una migración, la base local se recrea. */
 export const VERSION_SQL = (() => {

@@ -1,6 +1,6 @@
 # Pendientes de CAPACITRON
 
-**Actualización al 23 de diciembre de 2026.** Las 21 historias de los tres sprints están en `main`, con 637 pruebas en verde, y todas las migraciones están aplicadas en Supabase. Desde el Sprint 2 el pago real se hace por Yape, transferencia o WhatsApp con verificación manual (HU-16); sigue pendiente la confirmación automática. Lo que sigue es el estado del cierre del Sprint 1.
+**Actualización al 23 de diciembre de 2026.** Las 21 historias de los tres sprints están en `main`, con 646 pruebas en verde, y todas las migraciones están aplicadas en Supabase. Desde el Sprint 2 el pago real se hace por Yape, transferencia o WhatsApp con verificación manual (HU-16); sigue pendiente la confirmación automática. Lo que sigue es el estado del cierre del Sprint 1.
 
 Estado al 5 de octubre de 2026. El alcance es el de las 14 historias de usuario del Laboratorio 3: todas están implementadas y sus 70 criterios de aceptación pasan las pruebas automáticas (`npm test`, 82 pruebas). Las evidencias de cada tarea de Jira se describen en [docs/GUIA_EVIDENCIAS.md](docs/GUIA_EVIDENCIAS.md).
 

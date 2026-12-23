@@ -105,8 +105,11 @@ describe('HU-15 CA-01: buscar por tema', () => {
     expect(await buscar(con({ q: 'kallpa' }))).toEqual(PUBLICADOS)
   })
 
-  // H-01 (ver el plan de pruebas): hoy la búsqueda distingue tildes. Queda como mejora para el backlog.
-  it.todo('dado «robotica» sin tilde, cuando busco, entonces debería encontrar «Robótica» (H-01)')
+  // H-01 (ver el plan de pruebas): la búsqueda distinguía tildes. Corregido en CAP-113.
+  it('dado «robotica» sin tilde, cuando busco, entonces encuentra «Robótica» (H-01)', async () => {
+    expect(await buscar(con({ q: 'robotica' }))).toEqual(orden(INICIADO, ROBOTICA))
+    expect(await buscar(con({ ubicacion: 'pabellon' }))).toEqual(orden(INICIADO, ROBOTICA))
+  })
 })
 
 describe('HU-15 CA-02: rango de fechas', () => {
