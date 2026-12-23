@@ -14,6 +14,8 @@ const MisInscripciones = lazy(() => import('./pages/MisInscripciones'))
 // CAP-90 (José): pantalla de pago real (HU-16), separada de la lista de inscripciones.
 const PagarInscripcion = lazy(() => import('./pages/PagarInscripcion'))
 const Encuesta = lazy(() => import('./pages/Encuesta'))
+// CAP-133 (José): el participante rinde la evaluación del evento (HU-21)
+const RendirEvaluacion = lazy(() => import('./pages/RendirEvaluacion'))
 const Bandeja = lazy(() => import('./pages/Bandeja'))
 const CorreoDemo = lazy(() => import('./pages/CorreoDemo'))
 const Perfil = lazy(() => import('./pages/Perfil'))
@@ -87,6 +89,7 @@ export function App() {
             <Route path="/mis-inscripciones" element={<Requiere><MisInscripciones /></Requiere>} />
             <Route path="/mis-inscripciones/:id/pagar" element={<Requiere><PagarInscripcion /></Requiere>} />
             <Route path="/encuestas/:id" element={<Requiere><Encuesta /></Requiere>} />
+            <Route path="/evaluaciones/:id" element={<Requiere><RendirEvaluacion /></Requiere>} />
             <Route path="/bandeja" element={<Requiere><Bandeja /></Requiere>} />
             <Route path="/perfil" element={<Requiere><Perfil /></Requiere>} />
             <Route path="/organizador" element={<Requiere roles={['organizador']}><MisEventos /></Requiere>} />

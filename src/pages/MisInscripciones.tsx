@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   Bell, CalendarBlank, Certificate, ChatCircleText, Clock, DownloadSimple, MapPin, QrCode, Receipt,
-  VideoCamera, XCircle, Hourglass, CheckCircle,
+  VideoCamera, XCircle, Hourglass, CheckCircle, Exam,
 } from '@phosphor-icons/react'
 import { useApp, useCarga } from '../lib/app'
 import type { MiEspera, MiInscripcion, Pago } from '../lib/tipos'
@@ -15,11 +15,15 @@ import {
 } from '../components/ui'
 import { useNotas } from '../components/notificaciones'
 import { estadoPagoManual } from '../lib/pagoManual'
+// CAP-133 (José): evaluaciones del participante (HU-21)
+import { situacionParticipante, textoNota, type MiEvaluacion } from '../lib/evaluacion'
 
 interface Datos { inscripciones: MiInscripcion[]; lista_espera: MiEspera[] }
 
 export default function MisInscripciones() {
   const { datos, cargando, recargar } = useCarga<Datos>('mis_inscripciones')
+  // CAP-133 (José): las evaluaciones llegan aparte (mis_evaluaciones), así mis_inscripciones no cambia (OCP, diap. 50–63).
+  const { datos: evaluaciones } = useCarga<MiEvaluacion[]>('mis_evaluaciones')
   const { api } = useApp()
   const notas = useNotas()
   const [params, setParams] = useSearchParams()
@@ -83,7 +87,8 @@ export default function MisInscripciones() {
           </Panel>
         )}
         {lista.map((i) => (
-          <TarjetaInscripcion key={i.id} i={i} onQr={() => setQr(i)} onPagar={() => irAPagar(i.id)} onCancelar={() => setCancelar(i)} />
+          <TarjetaInscripcion key={i.id} i={i} onQr={() => setQr(i)} onPagar={() => irAPagar(i.id)} onCancelar={() => setCancelar(i)}
+            evaluacion={i.estado === 'confirmada' ? evaluaciones?.find((x) => x.evento_id === i.evento.id) : undefined} />
         ))}
       </div>
 
@@ -102,8 +107,10 @@ export default function MisInscripciones() {
   )
 }
 
-function TarjetaInscripcion({ i, onQr, onPagar, onCancelar }: {
+function TarjetaInscripcion({ i, onQr, onPagar, onCancelar, evaluacion }: {
   i: MiInscripcion; onQr: () => void; onPagar: () => void; onCancelar: () => void
+  /** CAP-133 (José): evaluación publicada del evento, si la hay (HU-21). */
+  evaluacion?: MiEvaluacion
 }) {
   const { api, ahora } = useApp()
   const notas = useNotas()
@@ -233,6 +240,7 @@ function TarjetaInscripcion({ i, onQr, onPagar, onCancelar }: {
           </div>
         )}
         {i.encuesta?.respondida && <p className="text-tinta-3">Gracias por responder la encuesta.</p>}
+        {evaluacion && <AvisoEvaluacion ev={evaluacion} eventoId={e.id} />}
         {pagosHechos.map((p) => <FilaPago key={p.id} p={p} />)}
         {i.estado === 'cancelada' && i.motivo_cancelacion && <p className="text-tinta-3">{i.motivo_cancelacion}.</p>}
         {i.estado === 'expirada' && <p className="text-tinta-3">La reserva venció sin pago confirmado. No se realizó ningún cobro.</p>}
@@ -350,5 +358,32 @@ function DialogoCancelar({ i, onCerrar, onListo }: { i: MiInscripcion | null; on
         {i && i.estado === 'confirmada' && i.monto > 0 && ` El reembolso de ${soles(i.monto)} se procesa por el mismo medio de pago.`}
       </p>
     </Dialogo>
+  )
+}
+
+/**
+ * CAP-133 (José): aviso de la evaluación en la tarjeta de la inscripción (HU-21). Pendiente: botón «Rendir evaluación».
+ * Rendida: la nota y si aprobó (CA-03). Cerrada sin rendir: solo el aviso. Cada participante ve solo su nota (CA-05).
+ */
+function AvisoEvaluacion({ ev, eventoId }: { ev: MiEvaluacion; eventoId: string }) {
+  const situacion = situacionParticipante(ev)
+  if (situacion === 'rendida') {
+    const r = ev.resultado!
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-linea px-4 py-3">
+        <p className="flex min-w-0 items-start gap-2">
+          <Exam className="mt-0.5 size-5 shrink-0 text-tinta-3" />
+          <span>{ev.titulo}: <span className="num whitespace-nowrap font-semibold">{textoNota(r.nota)} / 20</span></span>
+        </p>
+        <Insignia tinte={r.aprobado ? 'chilca' : 'error'}>{r.aprobado ? 'Aprobado' : 'Desaprobado'}</Insignia>
+      </div>
+    )
+  }
+  if (situacion === 'cerrada') return <p className="text-tinta-3">La evaluación «{ev.titulo}» cerró el {fechaHora(ev.fecha_limite)} sin que la rindieras.</p>
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-grana/15 bg-grana-clara/50 px-4 py-3">
+      <p className="flex items-center gap-2 text-grana-tinta"><Exam className="size-5" />{ev.titulo} · {ev.total_preguntas} preguntas · cierra el {fechaHora(ev.fecha_limite)}.</p>
+      <BotonEnlace to={`/evaluaciones/${eventoId}`} tamano="sm" variante="primario">Rendir evaluación</BotonEnlace>
+    </div>
   )
 }

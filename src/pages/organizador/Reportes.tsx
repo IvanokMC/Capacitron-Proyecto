@@ -8,6 +8,9 @@ import { pdfReporte, type FilaReporte } from '../../lib/pdf'
 import { BarrasH } from '../../components/graficos'
 import { Aviso, Boton, CargandoLista, Campo, EncabezadoPagina, Entrada, Panel, Selector, Vacio } from '../../components/ui'
 import { useNotas } from '../../components/notificaciones'
+// CAP-133 (José): calificaciones de la evaluación del evento elegido (HU-21, CA-04)
+import { TablaCalificaciones } from '../../components/TablaCalificaciones'
+import type { Calificaciones } from '../../lib/evaluacion'
 
 interface Reporte {
   generado_en: string
@@ -142,6 +145,8 @@ export default function Reportes() {
             </Panel>
           </div>
 
+          {evento && <CalificacionesEvento eventoId={evento} nombre={datos.eventos[0]?.nombre ?? 'evento'} />}
+
           <section aria-labelledby="tabla">
             <h2 id="tabla" className="mb-3 text-[17px] font-semibold">Detalle por evento</h2>
             <div className="overflow-x-auto rounded-xl border border-linea bg-superficie">
@@ -176,6 +181,16 @@ export default function Reportes() {
       )}
     </div>
   )
+}
+
+/**
+ * CAP-133 (José): con un evento elegido en el filtro, muestra sus calificaciones y el botón de Excel (HU-21, CA-04).
+ * Si el evento no tiene evaluación, no muestra nada. Reutiliza TablaCalificaciones (DRY, diap. 33).
+ */
+function CalificacionesEvento({ eventoId, nombre }: { eventoId: string; nombre: string }) {
+  const { datos } = useCarga<Calificaciones>('calificaciones_evento', { evento_id: eventoId })
+  if (!datos?.evaluacion?.publicada_en) return null
+  return <TablaCalificaciones c={datos} nombreEvento={nombre} />
 }
 
 function Dato({ t, v, d }: { t: string; v: string; d?: string }) {

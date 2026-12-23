@@ -16,6 +16,8 @@ import { Asistencia } from './gestion/Asistencia'
 import { Certificados } from './gestion/Certificados'
 import { EncuestaGestion } from './gestion/EncuestaGestion'
 import { EnlaceVirtual } from './gestion/EnlaceVirtual'
+// CAP-133 (José): pestaña de la evaluación con calificaciones (HU-21)
+import { Evaluacion } from './gestion/Evaluacion'
 
 export interface Gestion extends Evento {
   enlace_virtual: string | null
@@ -30,7 +32,7 @@ export interface Gestion extends Evento {
   plan: Plan
 }
 
-type Tab = 'resumen' | 'programa' | 'asistencia' | 'certificados' | 'encuesta' | 'enlace'
+type Tab = 'resumen' | 'programa' | 'asistencia' | 'certificados' | 'encuesta' | 'evaluacion' | 'enlace'
 
 export default function GestionEvento() {
   const { id } = useParams()
@@ -53,6 +55,8 @@ export default function GestionEvento() {
     { valor: 'asistencia', texto: 'Asistencia' },
     { valor: 'certificados', texto: 'Certificados' },
     { valor: 'encuesta', texto: 'Encuesta' },
+    // CAP-133 (José): HU-21. OCP (diap. 50–63): una pestaña más en la lista, sin cambiar las demás.
+    { valor: 'evaluacion', texto: 'Evaluación' },
     ...(virtual ? [{ valor: 'enlace' as Tab, texto: 'Enlace virtual' }] : []),
   ]
 
@@ -80,6 +84,7 @@ export default function GestionEvento() {
         {tab === 'asistencia' && <Asistencia e={e} />}
         {tab === 'certificados' && <Certificados e={e} />}
         {tab === 'encuesta' && <EncuestaGestion e={e} />}
+        {tab === 'evaluacion' && <Evaluacion e={e} />}
         {tab === 'enlace' && virtual && <EnlaceVirtual e={e} recargar={recargar} />}
       </div>
     </div>
