@@ -69,7 +69,7 @@ Los ejecuta Andree en el navegador antes de aceptar la historia. Las capturas de
 
 | N.° | Gravedad | Hallazgo | Evidencia | Propuesta |
 |---|---|---|---|---|
-| H-01 | Media (no bloquea los criterios) | La búsqueda distingue tildes: «robotica» no encuentra «Robótica» y «pabellon» no encuentra «Pabellón». Mucha gente escribe sin tildes en el celular. | Sonda del 17/11/2026: `q: 'robotica'` → 0 eventos, `q: 'robótica'` → 1; lo mismo en la ubicación. Queda como `it.todo` en CAP-82. | Nueva tarea de backend para el Sprint 3 (decide el Product Owner): comparar sin tildes en `catalogo_eventos`. PGlite no trae la extensión `unaccent`, así que conviene una función propia con `translate()` que funcione igual en local y en Supabase. |
+| H-01 | Media (no bloquea los criterios) | La búsqueda distingue tildes: «robotica» no encuentra «Robótica» y «pabellon» no encuentra «Pabellón». Mucha gente escribe sin tildes en el celular. | Sonda del 17/11/2026: `q: 'robotica'` → 0 eventos, `q: 'robótica'` → 1; lo mismo en la ubicación. Queda como `it.todo` en CAP-82. | Nueva tarea de backend para el Sprint 3 (decide el Product Owner): comparar sin tildes en `catalogo_eventos`. PGlite no trae la extensión `unaccent`, así que conviene una función propia con `translate()` que funcione igual en local y en Supabase. **Corregido el 23/12/2026 en CAP-113:** `capa.sin_tildes` con `translate()`; la prueba pendiente ya está activa. |
 | H-02 | Baja (solo modo local) | Los eventos de demostración no tienen tipo, así que en modo local el filtro «Tipo» siempre da «No se encontraron eventos». | Visto al tomar las capturas de CAP-81. | Dar tipo a los eventos en `capa.sembrar_demo()`. |
 
 ## 7. Decisión de aceptación

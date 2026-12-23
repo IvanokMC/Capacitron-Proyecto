@@ -22,6 +22,7 @@ const MIGRACIONES = [
   '20261123000001_demo_celulares.sql', // CAP-102 (George): celulares de ejemplo en la demo
   '20261124000001_ejemplos_sprint2.sql', // CAP-114 (George): ejemplos del Sprint 2 (solo se siembran a pedido)
   '20261219000001_evaluaciones.sql', // CAP-132 (Carlos): evaluaciones con calificaciones (HU-21)
+  '20261223000001_busqueda_sin_tildes.sql', // CAP-113 (Carlos): búsqueda sin distinguir tildes (HU-15)
 ].map((f) => readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'))
 
 export class ErrorRpc extends Error {

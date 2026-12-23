@@ -87,6 +87,7 @@ Después, despliega la Edge Function de los comprobantes: `supabase functions de
 | Archivo | Tarea · historia | Contenido |
 |---|---|---|
 | `20261219000001_evaluaciones.sql` | CAP-132 · HU-21 | Evaluaciones, preguntas e intentos; la nota se calcula en el servidor |
+| `20261223000001_busqueda_sin_tildes.sql` | CAP-113 · HU-15 | La búsqueda del catálogo no distingue tildes («robotica» encuentra «Robótica») |
 
 **Estado del proyecto `bdjftrlubrnterncjuft` (23/12/2026):** tiene todas las migraciones de los tres sprints, la Edge Function `url-comprobante` y los ejemplos con sus imágenes en Supabase Storage.
 
@@ -107,7 +108,7 @@ npm run dev        # http://localhost:5173
 Con `.env.local` se conecta a Supabase. Bórralo (o vacía sus variables) para usar el modo local con PGlite.
 
 ```bash
-npm test                     # 637 pruebas de los criterios de aceptación contra el SQL real (PGlite)
+npm test                     # 646 pruebas de los criterios de aceptación contra el SQL real (PGlite)
 npx tsc --noEmit             # revisión de tipos (la misma que corre el CI)
 npm run build                # compila a dist/
 npm run e2e                  # recorrido en Chrome (requiere `npx vite preview --port 4173` y Chrome instalado)
