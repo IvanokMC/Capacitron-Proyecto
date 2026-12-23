@@ -1,6 +1,6 @@
 # CAPACITRON
 
-Plataforma web para gestionar eventos académicos: creación y publicación de eventos, inscripciones, pagos con verificación manual (QR de Yape, transferencia o WhatsApp), control de cupos con lista de espera, recordatorios, asistencia con código QR, certificados digitales verificables, reportes en tiempo real, administración de planes y encuestas de satisfacción. Desde el Sprint 2 también tiene búsqueda y filtros en el catálogo, foto de perfil, celular del asistente con consentimiento, mapa con la ubicación del evento, y flyer e imagen del lugar.
+Plataforma web para gestionar eventos académicos: creación y publicación de eventos, inscripciones, pagos con verificación manual (QR de Yape, transferencia o WhatsApp), control de cupos con lista de espera, recordatorios, asistencia con código QR, certificados digitales verificables, reportes en tiempo real, administración de planes y encuestas de satisfacción. Desde el Sprint 2 también tiene búsqueda y filtros en el catálogo, foto de perfil, celular del asistente con consentimiento, mapa con la ubicación del evento, y flyer e imagen del lugar. El Sprint 3 agregó evaluaciones con nota de 0 a 20 y la lista de calificaciones.
 
 Proyecto del curso Ingeniería de Software (UNSAAC, 2026). El Sprint 1 se construyó a partir de la **Guía 2 (Agile inception)** y el **Laboratorio 3 (14 historias de usuario)**. El Sprint 2 se planificó en Jira por roles (diseño UI/UX, backend, frontend, QA y DevOps), y cada tarea se entregó como un pull request con su código comentado y su documentación en `docs/tareas/`.
 
@@ -82,7 +82,13 @@ Antes del archivo 0005, activa la extensión **pg_cron** en *Database → Extens
 
 Después, despliega la Edge Function de los comprobantes: `supabase functions deploy url-comprobante`.
 
-**Estado del proyecto `bdjftrlubrnterncjuft` (18/11/2026):** tiene todas las migraciones del Sprint 1 y del Sprint 2, la Edge Function `url-comprobante` y los ejemplos con sus imágenes en Supabase Storage.
+**Sprint 3:**
+
+| Archivo | Tarea · historia | Contenido |
+|---|---|---|
+| `20261219000001_evaluaciones.sql` | CAP-132 · HU-21 | Evaluaciones, preguntas e intentos; la nota se calcula en el servidor |
+
+**Estado del proyecto `bdjftrlubrnterncjuft` (23/12/2026):** tiene todas las migraciones de los tres sprints, la Edge Function `url-comprobante` y los ejemplos con sus imágenes en Supabase Storage.
 
 Otros archivos SQL:
 
@@ -101,7 +107,7 @@ npm run dev        # http://localhost:5173
 Con `.env.local` se conecta a Supabase. Bórralo (o vacía sus variables) para usar el modo local con PGlite.
 
 ```bash
-npm test                     # 561 pruebas de los criterios de aceptación contra el SQL real (PGlite)
+npm test                     # 637 pruebas de los criterios de aceptación contra el SQL real (PGlite)
 npx tsc --noEmit             # revisión de tipos (la misma que corre el CI)
 npm run build                # compila a dist/
 npm run e2e                  # recorrido en Chrome (requiere `npx vite preview --port 4173` y Chrome instalado)
@@ -164,6 +170,12 @@ La demo trae un evento terminado (con certificados, uno revocado, y encuesta abi
 | HU-19 Mapa con la ubicación | Editor del evento (buscar la dirección o tocar el mapa); detalle con mapa y «Cómo llegar» | `tests/cap103…` a `tests/cap107…` |
 | HU-20 Flyer e imagen del lugar | Editor del evento (subir flyer e imagen); catálogo y detalle | `tests/cap108…` a `tests/cap112…` |
 
+### Sprint 3
+
+| HU | Dónde se ve | Pruebas |
+|---|---|---|
+| HU-21 Evaluaciones con calificaciones | Gestión del evento → Evaluación (crear, publicar y ver las notas); Mis inscripciones → Rendir evaluación (`/evaluaciones/:id`); Reportes → calificaciones y Excel | `tests/hu21-evaluaciones-bd…`, `tests/hu21-evaluaciones-pantallas…`, `tests/hu21-aceptacion…` |
+
 Cada tarea tiene su documento en [docs/tareas](docs/tareas) (qué se hizo, cómo y con qué teoría de Diseño de Software), los diseños con capturas en [docs/diseno](docs/diseno) y los planes de prueba por historia en [docs/pruebas](docs/pruebas).
 
 ## Estructura
@@ -174,7 +186,7 @@ supabase/migrations/   SQL: esquema, funciones RPC, demo, configuración de Supa
 supabase/functions/    Edge Function url-comprobante (enlaces firmados de comprobantes)
 supabase/consultas/    Consultas de métricas
 docs/                  Guía de evidencias, diagramas, colección de Postman
-docs/tareas/           Un documento por tarea del Sprint 2
+docs/tareas/           Un documento por tarea de los sprints 2 y 3
 docs/diseno/           Diseños UI/UX con capturas
 docs/pruebas/          Planes de prueba por historia
 src/lib/backend/       Cliente RPC: Supabase o PGlite (worker compartido entre pestañas)
@@ -189,12 +201,12 @@ Diseño: dirección visual «Tintes del tejido cusqueño» (grana cochinilla, ch
 
 ## Equipo
 
-Ingeniería de Software I · UNSAAC 2026 · Docente: Lisha Sabah Diaz Caceres
+Ingeniería de Software I · UNSAAC 2026 · Docente: Jisbaj Gamarra Salas
 
-| Integrante | Rol en el Sprint 2 |
+| Integrante | Rol en los sprints 2 y 3 |
 |---|---|
 | George Ivanok Muñoz Castillo | Scrum Master · DevOps, integración y calidad de diseño |
 | Andree Achahuanco Valenza | Product Owner · QA y pruebas |
 | Carlos Rodrigo Rivera Solórzano | Backend y base de datos |
 | José Ramiro Palomino Auquitayasi | Frontend |
-| Medaly Lozano Llactahuaman | Diseño UI/UX |
+| Medaly Lozano Llacctahuaman | Diseño UI/UX |
