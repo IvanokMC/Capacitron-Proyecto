@@ -27,6 +27,8 @@ import bucketComprobantes from '../../../supabase/migrations/20261122000002_buck
 import demoCelulares from '../../../supabase/migrations/20261123000001_demo_celulares.sql?raw'
 // CAP-114 (George): un ejemplo de cada función del Sprint 2 para mostrar el sistema
 import ejemplosSprint2 from '../../../supabase/migrations/20261124000001_ejemplos_sprint2.sql?raw'
+// CAP-132 (Carlos): evaluaciones de conocimiento con calificaciones (HU-21)
+import evaluaciones from '../../../supabase/migrations/20261219000001_evaluaciones.sql?raw'
 
 interface Ejecutor {
   exec(sql: string): Promise<unknown>
@@ -56,7 +58,7 @@ exception when others then
 end $$;
 `
 
-const SQL = [esquema, funcionesBase, funcionesOperacion, demo, endurecimiento, camposEvento, validacionesEvento, fotoUsuario, camposPublicos, busquedaCatalogo, celularUsuario, coordenadasEvento, imagenesEvento, pagosManuales, bucketComprobantes, demoCelulares, ejemplosSprint2, RPC_LOCAL]
+const SQL = [esquema, funcionesBase, funcionesOperacion, demo, endurecimiento, camposEvento, validacionesEvento, fotoUsuario, camposPublicos, busquedaCatalogo, celularUsuario, coordenadasEvento, imagenesEvento, pagosManuales, bucketComprobantes, demoCelulares, ejemplosSprint2, evaluaciones, RPC_LOCAL]
 
 /** Huella del SQL: si cambia una migración, la base local se recrea. */
 export const VERSION_SQL = (() => {
